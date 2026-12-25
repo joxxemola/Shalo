@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#170811" />
+  <title>Shalo · Un rincón solo para ti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wine: #250c14;
+      --wine-deep: #14060d;
+      --card-bg: rgba(37, 12, 20, 0.72);
+      --card-hover: rgba(56, 18, 31, 0.88);
+      --rose: #e3a6b4;
+      --rose-soft: #f0c9d2;
+      --gold: #cda45e;
+      --gold-bright: #e6c384;
+      --cream: #f7ece2;
+      --muted: rgba(247, 236, 226, 0.68);
+      --line: rgba(205, 164, 94, 0.28);
+      --line-strong: rgba(230, 195, 132, 0.58);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(125, 44, 67, 0.48), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 15% 40%, rgba(205, 164, 94, 0.08), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 75%, rgba(227, 166, 180, 0.09), transparent 60%),
+        linear-gradient(180deg, var(--wine-deep) 0%, #1d0912 45%, var(--wine-deep) 100%);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient twinkling stars & floating petals */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      color: var(--rose);
+      opacity: 0;
+      font-size: 1rem;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 6px rgba(227, 166, 180, 0.35));
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      opacity: 0.25;
+      animation: twinkle ease-in-out infinite alternate;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-8vh) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.5; }
+      88% { opacity: 0.4; }
+      100% { transform: translateY(112vh) translateX(26px) rotate(220deg); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.85; transform: scale(1.4); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+
+    /* Hero */
+    header {
+      text-align: center;
+      padding: 68px 16px 36px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .label {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(3rem, 9vw, 5.2rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: var(--cream);
+      text-shadow: 0 0 36px rgba(230, 195, 132, 0.32), 0 0 12px rgba(227, 166, 180, 0.22);
+    }
+
+    .divider {
+      width: 110px;
+      height: 1px;
+      margin: 20px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      position: relative;
+    }
+
+    .divider::after {
+      content: "✦";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+      background: #1b0811;
+      padding: 0 8px;
+    }
+
+    .subtitle {
+      max-width: 540px;
+      margin: 0 auto;
+      font-size: clamp(1.12rem, 2.6vw, 1.35rem);
+      font-style: italic;
+      color: var(--rose-soft);
+      font-weight: 400;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 34px 0 42px;
+      animation: fadeUp 0.9s ease 0.12s both;
+    }
+
+    .filter-btn {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--cream);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--line-strong);
+      background: rgba(205, 164, 94, 0.1);
+    }
+
+    .filter-btn.active {
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(205, 164, 94, 0.28), rgba(227, 166, 180, 0.18));
+      color: var(--cream);
+      box-shadow: 0 0 20px rgba(205, 164, 94, 0.18);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 54px;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .section.hidden {
+      display: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.5rem, 3.6vw, 2rem);
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .section-count {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    /* Featured 3D grid */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .featured-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-strong);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.7), 0 0 28px rgba(205, 164, 94, 0.14);
+    }
+
+    .featured-media {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .featured-card:hover .featured-media img {
+      transform: scale(1.04);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(20, 6, 13, 0.78);
+      border: 1px solid var(--line-strong);
+      color: var(--gold-bright);
+      backdrop-filter: blur(6px);
+    }
+
+    .featured-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .featured-body h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+
+    .featured-body p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .featured-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(205, 164, 94, 0.32), rgba(227, 166, 180, 0.22));
+      border: 1px solid var(--gold-bright);
+      color: var(--cream);
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, rgba(205, 164, 94, 0.48), rgba(227, 166, 180, 0.32));
+      box-shadow: 0 0 18px rgba(230, 195, 132, 0.25);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--rose-soft);
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--line-strong);
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Regular cards grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 22px 20px 18px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: var(--line-strong);
+      box-shadow: 0 16px 34px -16px rgba(0, 0, 0, 0.7), 0 0 20px rgba(227, 166, 180, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-icon {
+      font-size: 1.45rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(230, 195, 132, 0.25));
+    }
+
+    .card-tag {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      opacity: 0.85;
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .card-link {
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .card:hover .card-link {
+      color: var(--gold-bright);
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 16px 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    footer .sig {
+      display: block;
+      margin-top: 6px;
+      font-style: normal;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 52px 8px 28px; }
+      .container { padding: 0 16px 56px; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .section-header { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <main class="container">
+    <header>
+      <span class="label">Un rincón solo para ti</span>
+      <h1 class="title">Shalo</h1>
+      <div class="divider"></div>
+      <p class="subtitle">Cada carta, cada flor y cada escena hecha con cariño para que la abras cuando quieras, Salomé.</p>
+    </header>
+
+    <nav class="filters" aria-label="Filtrar colecciones">
+      <button class="filter-btn active" data-filter="all">Todo</button>
+      <button class="filter-btn" data-filter="3d">Proyectos 3D</button>
+      <button class="filter-btn" data-filter="cartas">Cartas</button>
+      <button class="filter-btn" data-filter="flores">Flores</button>
+    </nav>
+
+    <!-- Proyectos 3D -->
+    <section class="section" data-section="3d">
+      <div class="section-header">
+        <h2 class="section-title">Proyectos 3D</h2>
+        <span class="section-count">2 experiencias interactivas</span>
+      </div>
+
+      <div class="featured-grid">
+        <article class="featured-card">
+          <a class="featured-media" href="proyectos-3d/navidad-salo/index.html" aria-label="Abrir Navidad 3D">
+            <img src="assets/preview-navidad-3d.jpg" alt="Vista previa de Navidad 3D" loading="lazy" />
+            <span class="featured-badge">WebGL · Música</span>
+          </a>
+          <div class="featured-body">
+            <h3>Navidad 3D — Para Salo</h3>
+            <p>Un árbol de Navidad hecho de letras con luces, esferas, estrella giratoria, espiral de "Feliz Navidad", muñeco de nieve, regalos y nieve cayendo.</p>
+            <div class="featured-actions">
+              <a class="btn-primary" href="proyectos-3d/navidad-salo/index.html">Abrir experiencia →</a>
+              <a class="btn-ghost" href="https://github.com/joxxemola/APK_Navidad-Salo" target="_blank" rel="noopener">App Android</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-card">
+          <a class="featured-media" href="proyectos-3d/ramo-salo/index.html" aria-label="Abrir Ramo 3D">
+            <img src="assets/preview-ramo-3d.jpg" alt="Vista previa de Ramo 3D" loading="lazy" />
+            <span class="featured-badge">WebGL · Interactivo</span>
+          </a>
+          <div class="featured-body">
+            <h3>Ramo 3D — Salo &amp; Love</h3>
+            <p>Un ramo de flores 3D formado con las palabras "salo" y "love" que puedes rotar, acercar y explorar desde cualquier ángulo.</p>
+            <div class="featured-actions">
+              <a class="btn-primary" href="proyectos-3d/ramo-salo/index.html">Abrir experiencia →</a>
+              <a class="btn-ghost" href="https://github.com/joxxemola/APK_Ramo-de-Salo" target="_blank" rel="noopener">App Android</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Cartas -->
+    <section class="section" data-section="cartas">
+      <div class="section-header">
+        <h2 class="section-title">Cartas y mensajes</h2>
+        <span class="section-count">8 recuerdos</span>
+      </div>
+
+      <div class="cards-grid">
+        <a class="card" href="cartas/Aniversario.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🥂</span>
+              <span class="card-tag">Especial</span>
+            </div>
+            <h3>Feliz Aniversario</h3>
+            <p>Shalo &amp; Jose: recorrido interactivo con secciones y una sorpresa final.</p>
+          </div>
+          <span class="card-link">Leer carta →</span>
+        </a>
+
+        <a class="card" href="cartas/Cumpleanos_Salo_17.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🎂</span>
+              <span class="card-tag">Cumple #17</span>
+            </div>
+            <h3>HBD My Shalo ✨</h3>
+            <p>Una tarjeta especial llena de rosas y buenos deseos para tus 17 años.</p>
+          </div>
+          <span class="card-link">Abrir tarjeta →</span>
+        </a>
+
+        <a class="card" href="cartas/Dia_de_la_Novia.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">💐</span>
+              <span class="card-tag">Dedicatoria</span>
+            </div>
+            <h3>Día de la Novia</h3>
+            <p>Un mensaje dedicado especialmente a ti en el Día de la Novia.</p>
+          </div>
+          <span class="card-link">Leer carta →</span>
+        </a>
+
+        <a class="card" href="cartas/Amor_y_Amistad_2026.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">💌</span>
+              <span class="card-tag">2026</span>
+            </div>
+            <h3>Amor y Amistad 2026</h3>
+            <p>Edición 2026 celebrando el día del Amor y la Amistad.</p>
+          </div>
+          <span class="card-link">Leer carta →</span>
+        </a>
+
+        <a class="card" href="cartas/Amor_y_Amistad.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🌹</span>
+              <span class="card-tag">Carta</span>
+            </div>
+            <h3>Amor y Amistad</h3>
+            <p>Nuestra primera carta dedicada al día del Amor y la Amistad.</p>
+          </div>
+          <span class="card-link">Leer carta →</span>
+        </a>
+
+        <a class="card" href="cartas/Salo_ICFES.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📚</span>
+              <span class="card-tag">Ánimo</span>
+            </div>
+            <h3>Carta para el ICFES</h3>
+            <p>Palabras de apoyo y confianza para recordarte lo capaz que eres.</p>
+          </div>
+          <span class="card-link">Leer carta →</span>
+        </a>
+
+        <a class="card" href="cartas/Buenas_Noches.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🌙</span>
+              <span class="card-tag">Noche</span>
+            </div>
+            <h3>Noche Estrellada</h3>
+            <p>Un cielo lleno de estrellas fugaces, luna y mensajes de buenas noches.</p>
+          </div>
+          <span class="card-link">Ver cielo →</span>
+        </a>
+
+        <a class="card" href="cartas/Poemas.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">📖</span>
+              <span class="card-tag">Poemas</span>
+            </div>
+            <h3>Cuaderno de poemas</h3>
+            <p>Versos y poemas guardados en un solo lugar para ti.</p>
+          </div>
+          <span class="card-link">Abrir cuaderno →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Flores -->
+    <section class="section" data-section="flores">
+      <div class="section-header">
+        <h2 class="section-title">Flores y animaciones</h2>
+        <span class="section-count">5 jardines</span>
+      </div>
+
+      <div class="cards-grid">
+        <a class="card" href="flores/Tulipan_3D.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🌷</span>
+              <span class="card-tag">3D ASCII</span>
+            </div>
+            <h3>Tulipán 3D</h3>
+            <p>Un tulipán tridimensional animado hecho con caracteres y luz.</p>
+          </div>
+          <span class="card-link">Ver tulipán →</span>
+        </a>
+
+        <a class="card" href="flores/Flores_Amarillas_2026_v2.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🌼</span>
+              <span class="card-tag">2026 · v2</span>
+            </div>
+            <h3>Flores Amarillas 2026</h3>
+            <p>Segunda edición 2026 de flores amarillas dedicada a mi Shalo.</p>
+          </div>
+          <span class="card-link">Ver flores →</span>
+        </a>
+
+        <a class="card" href="flores/Flores_Amarillas_2026.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🌻</span>
+              <span class="card-tag">2026</span>
+            </div>
+            <h3>Mi Shalo 🌼</h3>
+            <p>Primera edición 2026 de flores amarillas animadas.</p>
+          </div>
+          <span class="card-link">Ver flores →</span>
+        </a>
+
+        <a class="card" href="flores/Flores_Amarillas.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">💛</span>
+              <span class="card-tag">Clásico</span>
+            </div>
+            <h3>Flores Amarillas</h3>
+            <p>El primer detalle de flores amarillas hecho para Salo.</p>
+          </div>
+          <span class="card-link">Ver flores →</span>
+        </a>
+
+        <a class="card" href="flores/Flores_Completo.html">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">✨</span>
+              <span class="card-tag">Animación</span>
+            </div>
+            <h3>Jardín de Flores</h3>
+            <p>Escena completa de flores animadas sobre la noche.</p>
+          </div>
+          <span class="card-link">Ver jardín →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Hecho con amor, solo para Salomé.
+      <span class="sig">Shalo &amp; Jose</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      // Ambient stars & petals
+      const ambient = document.getElementById("ambient");
+      const frag = document.createDocumentFragment();
+
+      for (let i = 0; i < 42; i++) {
+        const star = document.createElement("span");
+        star.className = "star";
+        star.style.left = (Math.random() * 100) + "%";
+        star.style.top = (Math.random() * 100) + "%";
+        star.style.animationDuration = (2.4 + Math.random() * 3.8) + "s";
+        star.style.animationDelay = (Math.random() * 4) + "s";
+        frag.appendChild(star);
+      }
+
+      const glyphs = ["✿", "❀", "✦", "·"];
+      for (let i = 0; i < 14; i++) {
+        const petal = document.createElement("span");
+        petal.className = "petal";
+        petal.textContent = glyphs[i % glyphs.length];
+        petal.style.left = (Math.random() * 100) + "%";
+        petal.style.fontSize = (0.7 + Math.random() * 0.75) + "rem";
+        petal.style.animationDuration = (14 + Math.random() * 14) + "s";
+        petal.style.animationDelay = (-Math.random() * 20) + "s";
+        frag.appendChild(petal);
+      }
+      ambient.appendChild(frag);
+
+      // Category filter
+      const buttons = document.querySelectorAll(".filter-btn");
+      const sections = document.querySelectorAll(".section[data-section]");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.filter;
+          buttons.forEach(b => b.classList.toggle("active", b === btn));
+          sections.forEach(sec => {
+            const show = target === "all" || sec.dataset.section === target;
+            sec.classList.toggle("hidden", !show);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

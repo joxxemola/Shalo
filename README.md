@@ -6,6 +6,8 @@
 
 Colección de cartas interactivas, poemas, animaciones de flores y experiencias 3D creadas para **Salomé**.
 
+**[Abrir página web de Shalo (GitHub Pages)](https://joxxemola.github.io/Shalo/)**
+
 </div>
 
 ---
@@ -37,6 +39,7 @@ shalo/
 ├── proyectos-3d/             # Proyectos 3D terminados (Navidad y Ramo)
 │   ├── navidad-salo/         # Tarjeta navideña 3D (index.html + README)
 │   └── ramo-salo/            # Ramo de flores 3D (index.html + README)
+├── index.html                # Página principal (galería web para Salomé)
 └── README.md
 ```
 
