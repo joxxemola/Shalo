@@ -231,6 +231,79 @@
       white-space: nowrap;
     }
 
+    /* Highlight banner */
+    .highlight-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 30px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(ellipse 80% 100% at 95% 50%, rgba(230, 195, 132, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 100% at 10% 0%, rgba(227, 166, 180, 0.14), transparent 65%),
+        var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 22px 46px -20px rgba(0, 0, 0, 0.72), 0 0 26px rgba(205, 164, 94, 0.12);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .highlight-banner:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 26px 52px -18px rgba(0, 0, 0, 0.78), 0 0 34px rgba(230, 195, 132, 0.18);
+    }
+
+    .highlight-content {
+      flex: 1;
+    }
+
+    .highlight-content .label {
+      margin-bottom: 8px;
+    }
+
+    .highlight-content h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .highlight-content p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .highlight-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .highlight-icon {
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 14px rgba(230, 195, 132, 0.38));
+    }
+
+    @media (max-width: 680px) {
+      .highlight-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 22px;
+      }
+      .highlight-meta {
+        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
     /* Featured 3D grid */
     .featured-grid {
       display: grid;
@@ -494,10 +567,31 @@
 
     <nav class="filters" aria-label="Filtrar colecciones">
       <button class="filter-btn active" data-filter="all">Todo</button>
+      <button class="filter-btn" data-filter="adviento">Adviento</button>
       <button class="filter-btn" data-filter="3d">Proyectos 3D</button>
       <button class="filter-btn" data-filter="cartas">Cartas</button>
       <button class="filter-btn" data-filter="flores">Flores</button>
     </nav>
+
+    <!-- Calendario de Adviento destacado -->
+    <section class="section" data-section="adviento">
+      <div class="section-header">
+        <h2 class="section-title">Especial de Diciembre</h2>
+        <span class="section-count">25 días · con fotos</span>
+      </div>
+
+      <article class="highlight-banner">
+        <div class="highlight-content">
+          <span class="label">1 al 25 de diciembre · Nuevo</span>
+          <h3>Calendario de Adviento</h3>
+          <p>25 casillas con frases, recuerdos, fotos especiales, vales y sorpresas que guardan automáticamente cuáles ya abriste.</p>
+        </div>
+        <div class="highlight-meta">
+          <span class="highlight-icon" aria-hidden="true">🎄</span>
+          <a class="btn-primary" href="calendario-adviento/index.html">Abrir calendario →</a>
+        </div>
+      </article>
+    </section>
 
     <!-- Proyectos 3D -->
     <section class="section" data-section="3d">
@@ -543,22 +637,10 @@
     <section class="section" data-section="cartas">
       <div class="section-header">
         <h2 class="section-title">Cartas y mensajes</h2>
-        <span class="section-count">9 recuerdos</span>
+        <span class="section-count">8 recuerdos</span>
       </div>
 
       <div class="cards-grid">
-        <a class="card" href="calendario-adviento/index.html">
-          <div>
-            <div class="card-top">
-              <span class="card-icon">🎄</span>
-              <span class="card-tag">25 días</span>
-            </div>
-            <h3>Calendario de Adviento</h3>
-            <p>25 casillas con frases, fotos, vales y sorpresas que guardan cuáles ya abriste.</p>
-          </div>
-          <span class="card-link">Abrir calendario →</span>
-        </a>
-
         <a class="card" href="cartas/Aniversario.html">
           <div>
             <div class="card-top">
