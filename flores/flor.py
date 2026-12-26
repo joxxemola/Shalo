@@ -1,4 +1,5 @@
 from turtle import *
+import math
 import turtle
 
 tracer(2)
@@ -17,8 +18,8 @@ for i in range (195):
     circle(i*0.3, 120)
     
 turtle.shape("turtle")
-turtle.pencolor("orangerd")
-turtle.fillcolor("oange")
+turtle.pencolor("orangered")
+turtle.fillcolor("orange")
 phi = 137.508 * (math.pi / 180.0)
 for i in range (300):
     r = 4 * math.sqrt(i) 

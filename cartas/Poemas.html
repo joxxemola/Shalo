@@ -15,12 +15,19 @@
         background: #f7f4ef;
         color: #1a1814;
         font-family: 'EB Garamond', serif;
+        overflow-x: hidden;
+      }
+
+      @keyframes pageFade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
       .app {
         max-width: 560px;
         margin: 0 auto;
         padding: 80px 32px;
+        animation: pageFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
 
       /* HEADER */

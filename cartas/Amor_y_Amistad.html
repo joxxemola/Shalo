@@ -18,7 +18,7 @@
       --scrollbg:#fff0f5;
     }
     *{box-sizing:border-box}
-    html,body{height:100%; margin:0}
+    html,body{height:100%; margin:0; overflow-x:hidden;}
 body {
   display: flex;
   justify-content: center;    /* Centra horizontalmente */
@@ -48,7 +48,8 @@ body {
       background: var(--accent);
       transform: rotate(45deg);
       animation: fall 7s linear infinite;
-      opacity: 0.8;
+      will-change: transform, opacity;
+      opacity: 0;
     }
     .falling span::before,
     .falling span::after {
@@ -62,18 +63,20 @@ body {
     .falling span::after { left: -7px; top: 0; }
 
     @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(45deg) scale(1); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(45deg) scale(0.8); opacity: 0; }
+      0% { transform: translateY(-10vh) translateX(0) rotate(45deg) scale(1); opacity: 0; }
+      10% { opacity: 0.78; }
+      88% { opacity: 0.65; }
+      100% { transform: translateY(112vh) translateX(18px) rotate(45deg) scale(0.85); opacity: 0; }
     }
 
-    /* Variaciones corazones con diferentes tonos */
-    .falling span:nth-child(1){ left:10%; background:#e91e63; animation-duration:6s; }
-    .falling span:nth-child(2){ left:25%; background:#f48fb1; animation-duration:8s; animation-delay:2s; opacity:0.6; transform:scale(1.2) rotate(45deg);}
-    .falling span:nth-child(3){ left:40%; background:#ec407a; animation-duration:7s; animation-delay:1s; }
-    .falling span:nth-child(4){ left:55%; background:#ad1457; animation-duration:9s; animation-delay:3s; opacity:0.7; }
-    .falling span:nth-child(5){ left:70%; background:#f06292; animation-duration:6s; animation-delay:1.5s; transform:scale(1.3) rotate(45deg);}
-    .falling span:nth-child(6){ left:80%; background:#d81b60; animation-duration:10s; animation-delay:2.5s; opacity:0.5; }
-    .falling span:nth-child(7){ left:90%; background:#c2185b; animation-duration:7s; animation-delay:0.5s; }
+    /* Variaciones corazones con diferentes tonos (delays negativos para fluir desde el inicio) */
+    .falling span:nth-child(1){ left:10%; background:#e91e63; animation-duration:7.5s; animation-delay:-1s; }
+    .falling span:nth-child(2){ left:25%; background:#f48fb1; animation-duration:9.5s; animation-delay:-4s; }
+    .falling span:nth-child(3){ left:40%; background:#ec407a; animation-duration:8s; animation-delay:-2.2s; }
+    .falling span:nth-child(4){ left:55%; background:#ad1457; animation-duration:10.5s; animation-delay:-6s; }
+    .falling span:nth-child(5){ left:70%; background:#f06292; animation-duration:7.2s; animation-delay:-3.4s; }
+    .falling span:nth-child(6){ left:80%; background:#d81b60; animation-duration:11s; animation-delay:-5s; }
+    .falling span:nth-child(7){ left:90%; background:#c2185b; animation-duration:8.5s; animation-delay:-0.8s; }
 
     /* Pantalla inicio */
  .inicio{

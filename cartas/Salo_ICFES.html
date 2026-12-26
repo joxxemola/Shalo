@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <style>
+    * { box-sizing: border-box; }
+
     :root {
       --color-principal: #e91e63;
       --color-principal-hover: #d81b60;
@@ -25,7 +27,8 @@
       background-color: var(--color-principal);
       transform: rotate(-45deg);
       margin: 0 auto 10px;
-      animation: latido 1s infinite;
+      animation: latido 1.45s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform;
     }
 
     .corazon-shape::before,
@@ -50,7 +53,10 @@
 
     @keyframes latido {
       0%, 100% { transform: rotate(-45deg) scale(1); }
-      50% { transform: rotate(-45deg) scale(1.2); }
+      14% { transform: rotate(-45deg) scale(1.16); }
+      28% { transform: rotate(-45deg) scale(1.02); }
+      42% { transform: rotate(-45deg) scale(1.12); }
+      60% { transform: rotate(-45deg) scale(1); }
     }
 
     body {
@@ -58,6 +64,7 @@
       background: linear-gradient(to right, #ffe4e1, var(--color-fondo));
       margin: 0;
       padding: 0;
+      overflow-x: hidden;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
