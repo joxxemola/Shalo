@@ -34,7 +34,7 @@ Los dos proyectos 3D terminados viven en su propia carpeta dentro de [`proyectos
 ```text
 shalo/
 ├── assets/                   # Imágenes y vistas previas para el README
-├── calendario-adviento/      # Calendario de Adviento (25 días, fotos y progreso guardado)
+├── calendario-adviento/      # Calendario de Adviento (31 días, desbloqueo diario y fotos)
 ├── cartas/                   # Cartas, mensajes especiales y poemas
 ├── flores/                   # Animaciones de flores amarillas, tulipán 3D y script Python
 ├── proyectos-3d/             # Proyectos 3D terminados (Navidad y Ramo)
@@ -58,7 +58,7 @@ shalo/
 | [`Salo_ICFES.html`](cartas/Salo_ICFES.html) | *Carta para mi amor - ICFES* | Mensaje de apoyo y ánimo para el ICFES. |
 | [`Buenas_Noches.html`](cartas/Buenas_Noches.html) | *Noche Estrellada* | Página de buenas noches con cielo estrellado. |
 | [`Poemas.html`](cartas/Poemas.html) | *Cuaderno de poemas* | Colección de poemas. |
-| [`calendario-adviento/`](calendario-adviento/index.html) | *Calendario de Adviento* | 25 días interactivos con frases, fotos, vales y guardado automático de días abiertos. |
+| [`calendario-adviento/`](calendario-adviento/index.html) | *Calendario de Adviento* | 31 días que se desbloquean día a día con frases, fotos, vales y guardado automático de días abiertos. |
 
 ---
 

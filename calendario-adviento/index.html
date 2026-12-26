@@ -336,15 +336,97 @@
       transform: scale(1);
     }
 
-    .door.day-25 {
+    .door.day-25,
+    .door.day-31 {
       border-color: rgba(230, 195, 132, 0.6);
       background:
         radial-gradient(circle at 50% 25%, rgba(230, 195, 132, 0.22), transparent 65%),
         linear-gradient(160deg, rgba(64, 20, 32, 0.92), rgba(28, 9, 18, 0.95));
     }
 
-    .door.day-25 .door-num {
+    .door.day-25 .door-num,
+    .door.day-31 .door-num {
       color: var(--gold-bright);
+    }
+
+    .door.locked {
+      opacity: 0.58;
+      border-color: rgba(205, 164, 94, 0.16);
+      background: rgba(24, 8, 15, 0.72);
+      cursor: not-allowed;
+    }
+
+    .door.locked::before {
+      border-color: rgba(205, 164, 94, 0.12);
+    }
+
+    .door.locked:hover {
+      transform: none;
+      border-color: rgba(205, 164, 94, 0.28);
+      box-shadow: none;
+    }
+
+    .door.locked .door-num {
+      color: rgba(247, 236, 226, 0.55);
+      text-shadow: none;
+    }
+
+    .door.locked .door-state {
+      color: rgba(240, 201, 210, 0.65);
+      letter-spacing: 0.12em;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .door.shake {
+      animation: shake 0.36s ease;
+    }
+
+    .countdown-hint {
+      margin-top: 10px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
+      opacity: 0.88;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(26, 9, 17, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Modal */
@@ -573,23 +655,26 @@
     </div>
 
     <header>
-      <span class="label">1 al 25 de diciembre</span>
+      <span class="label">1 al 31 de diciembre</span>
       <h1 class="title">Calendario de Adviento</h1>
       <div class="divider"></div>
-      <p class="subtitle">25 pequeños detalles, recuerdos y promesas hechos solo para ti, Salomé. Ábrelos en el orden que quieras: los que ya abras quedarán guardados.</p>
+      <p class="subtitle">31 pequeños detalles, recuerdos y promesas hechos solo para ti, Salomé. Cada día se desbloquea al llegar su fecha y los que ya abras quedarán guardados.</p>
     </header>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="progress-text">0 de 25 abiertos</span>
+        <span id="progress-text">0 de 31 abiertos</span>
         <span id="progress-pct">0%</span>
       </div>
       <div class="progress-track">
         <div class="progress-fill" id="progress-fill"></div>
       </div>
+      <div class="countdown-hint" id="countdown-hint"></div>
     </div>
 
     <section class="grid" id="calendar-grid" aria-label="Días del calendario de adviento"></section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <footer>
       Cada día guarda un pedacito de lo mucho que te quiero.
@@ -846,18 +931,78 @@
         tipo: "Carta",
         icono: "🌟",
         titulo: "¡Feliz Navidad, mi Shalo!",
-        mensaje: "Llegaste al último día del calendario.\n\nSolo quería decirte que te amo muchísimo, que admiro todo lo que eres y que ojalá vengan muchísimas Navidades, cartas y aventuras más juntos.\n\nCon todo mi amor,\nJose.",
-        foto: "",
+        mensaje: "Solo quería decirte que te amo muchísimo, que admiro todo lo que eres y que ojalá vengan muchísimas Navidades, cartas y aventuras más juntos.\n\nCon todo mi amor,\nJose.",
+        foto: "", // Para agregar foto: "fotos/dia-25.jpg"
         extra: "Mira también tu árbol de Navidad 3D en la página principal de Shalo."
+      },
+      {
+        dia: 26,
+        tipo: "Recuerdo",
+        icono: "✨",
+        titulo: "Después de Navidad",
+        mensaje: "Ya pasó Navidad, pero lo mejor de diciembre todavía no termina: nos quedan estos últimos días del año para seguir celebrando y guardando recuerdos.",
+        foto: "", // Para agregar foto: "fotos/dia-26.jpg"
+        extra: ""
+      },
+      {
+        dia: 27,
+        tipo: "Foto",
+        icono: "📸",
+        titulo: "Un resumen de nosotros",
+        mensaje: "Si miro atrás todo este año, mis partes favoritas casi siempre tienen tu nombre, tu risa o algún momento que compartimos.",
+        foto: "", // Para agregar foto: "fotos/dia-27.jpg"
+        extra: "Aquí puedes subir una foto especial de este año."
+      },
+      {
+        dia: 28,
+        tipo: "Frase",
+        icono: "💛",
+        titulo: "Mi deseo para tu año",
+        mensaje: "Deseo que el año que viene te traiga calma, metas cumplidas, razones infinitas para sonreír y mucha gente bonita a tu lado… empezando por mí.",
+        foto: "", // Para agregar foto: "fotos/dia-28.jpg"
+        extra: ""
+      },
+      {
+        dia: 29,
+        tipo: "Vale",
+        icono: "🥂",
+        titulo: "Primera cita del próximo año",
+        mensaje: "Vale por empezar el próximo año con un plan especial elegido por ti: comer rico, reírnos mucho y brindar por todo lo que viene.",
+        foto: "", // Para agregar foto: "fotos/dia-29.jpg"
+        extra: "Cupón válido desde el 1 de enero."
+      },
+      {
+        dia: 30,
+        tipo: "Reto",
+        icono: "📝",
+        titulo: "Lo mejor del año",
+        mensaje: "Cuéntame cuál fue tu recuerdo favorito de los dos este año y una cosa que sueñes hacer juntos el que entra.",
+        foto: "", // Para agregar foto: "fotos/dia-30.jpg"
+        extra: ""
+      },
+      {
+        dia: 31,
+        tipo: "Carta",
+        icono: "🎆",
+        titulo: "¡Feliz Año Nuevo, mi Shalo!",
+        mensaje: "Llegamos al último día del año.\n\nGracias por cada risa, cada abrazo, cada conversación y por hacer que este año valiera tanto la pena. Ojalá el próximo año nos siga encontrando juntos, creciendo y sumando momentos bonitos.\n\nTe amo mucho,\nJose.",
+        foto: "", // Para agregar foto: "fotos/dia-31.jpg"
+        extra: "Gracias por abrir los 31 días conmigo ✨"
       }
     ];
 
     (() => {
       const STORAGE_KEY = "shalo_adviento_abiertos_v1";
+      // Año y mes del calendario (en JS diciembre = 11)
+      const CALENDAR_YEAR = 2026;
+      const CALENDAR_MONTH = 11;
+
       const grid = document.getElementById("calendar-grid");
       const progressText = document.getElementById("progress-text");
       const progressPct = document.getElementById("progress-pct");
       const progressFill = document.getElementById("progress-fill");
+      const countdownHint = document.getElementById("countdown-hint");
+      const toast = document.getElementById("toast");
       const backdrop = document.getElementById("modal-backdrop");
       const modalClose = document.getElementById("modal-close");
       const modalBadge = document.getElementById("modal-badge");
@@ -871,6 +1016,40 @@
       const resetBtn = document.getElementById("reset-btn");
 
       let currentIndex = -1;
+      let toastTimer = null;
+
+      function getUnlockDate(dia) {
+        return new Date(CALENDAR_YEAR, CALENDAR_MONTH, dia, 0, 0, 0);
+      }
+
+      function isDayUnlocked(dia) {
+        return Date.now() >= getUnlockDate(dia).getTime();
+      }
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function updateCountdown() {
+        const nextLocked = DIAS.find(item => !isDayUnlocked(item.dia));
+        if (!nextLocked) {
+          countdownHint.textContent = "✦ Todos los días ya están disponibles";
+          return;
+        }
+        const diff = getUnlockDate(nextLocked.dia).getTime() - Date.now();
+        const totalMinutes = Math.max(1, Math.ceil(diff / 60000));
+        const days = Math.floor(totalMinutes / 1440);
+        const hours = Math.floor((totalMinutes % 1440) / 60);
+        const mins = totalMinutes % 60;
+        const parts = [];
+        if (days > 0) parts.push(`${days}d`);
+        if (hours > 0 || days > 0) parts.push(`${hours}h`);
+        parts.push(`${mins}m`);
+        countdownHint.textContent = `Próxima sorpresa: Día ${nextLocked.dia} · se abre en ${parts.join(" ")}`;
+      }
 
       // Load saved state
       function loadOpened() {
@@ -923,18 +1102,34 @@
       function renderGrid() {
         grid.innerHTML = "";
         DIAS.forEach((item, idx) => {
-          const isOpen = opened.has(item.dia);
+          const unlocked = isDayUnlocked(item.dia);
+          const isOpen = unlocked && opened.has(item.dia);
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `door${isOpen ? " opened" : ""}${item.dia === 25 ? " day-25" : ""}`;
-          btn.setAttribute("aria-label", `Día ${item.dia}${isOpen ? ", abierto" : ", sin abrir"}`);
+          const special = item.dia === 25 ? " day-25" : item.dia === 31 ? " day-31" : "";
+          btn.className = `door${unlocked ? "" : " locked"}${isOpen ? " opened" : ""}${special}`;
+          btn.setAttribute(
+            "aria-label",
+            unlocked
+              ? `Día ${item.dia}${isOpen ? ", abierto" : ", disponible"}`
+              : `Día ${item.dia}, se desbloquea el ${item.dia} de diciembre`
+          );
           btn.innerHTML = `
             <span class="door-check" aria-hidden="true">✦</span>
-            <span class="door-icon" aria-hidden="true">${isOpen ? item.icono : "🎁"}</span>
+            <span class="door-icon" aria-hidden="true">${unlocked ? (isOpen ? item.icono : "🎁") : "🔒"}</span>
             <span class="door-num">${item.dia}</span>
-            <span class="door-state">${isOpen ? item.tipo : "Abrir"}</span>
+            <span class="door-state">${unlocked ? (isOpen ? item.tipo : "Abrir") : `${item.dia} dic`}</span>
           `;
-          btn.addEventListener("click", (e) => {
+          btn.addEventListener("click", () => {
+            if (!isDayUnlocked(item.dia)) {
+              btn.classList.remove("shake");
+              void btn.offsetWidth;
+              btn.classList.add("shake");
+              const diffDays = Math.max(1, Math.ceil((getUnlockDate(item.dia).getTime() - Date.now()) / 86400000));
+              const labelDia = diffDays === 1 ? "falta 1 día" : `faltan ${diffDays} días`;
+              showToast(`Este día se desbloquea el ${item.dia} de diciembre ✨ (${labelDia})`);
+              return;
+            }
             const rect = btn.getBoundingClientRect();
             const wasNew = !opened.has(item.dia);
             opened.add(item.dia);
@@ -975,7 +1170,8 @@
         }
 
         prevBtn.disabled = idx === 0;
-        nextBtn.disabled = idx === DIAS.length - 1;
+        const nextItem = DIAS[idx + 1];
+        nextBtn.disabled = !nextItem || !isDayUnlocked(nextItem.dia);
         backdrop.classList.add("open");
         document.body.style.overflow = "hidden";
       }
@@ -989,6 +1185,7 @@
         const nextIdx = currentIndex + delta;
         if (nextIdx < 0 || nextIdx >= DIAS.length) return;
         const item = DIAS[nextIdx];
+        if (!isDayUnlocked(item.dia)) return;
         opened.add(item.dia);
         saveOpened(opened);
         updateProgress();
@@ -1044,7 +1241,9 @@
       ambient.appendChild(frag);
 
       updateProgress();
+      updateCountdown();
       renderGrid();
+      setInterval(updateCountdown, 60000);
     })();
   </script>
 </body>
