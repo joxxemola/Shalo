@@ -3,6 +3,7 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Cuaderno de poemas</title>
 
     <style>
@@ -350,5 +351,43 @@
       })();
     </script>
 
-  </body>
+  
+<!-- Botón volver a Shalo -->
+<style>
+  .shalo-back-btn {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #f8eee6;
+    background: rgba(24, 10, 18, 0.58);
+    border: 1px solid rgba(255, 240, 232, 0.22);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px -10px rgba(0, 0, 0, 0.65);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .shalo-back-btn:hover {
+    background: rgba(44, 16, 28, 0.78);
+    border-color: rgba(232, 201, 142, 0.58);
+    transform: translateY(-1px);
+  }
+  .shalo-back-btn:active {
+    transform: scale(0.95);
+  }
+</style>
+<a class="shalo-back-btn" href="../index.html" aria-label="Volver a la página principal de Shalo">← Shalo</a>
+
+</body>
 </html>
