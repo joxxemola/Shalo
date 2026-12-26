@@ -954,19 +954,44 @@
     }
 
     @media (max-width: 600px) {
-      .container { padding: 16px 14px 108px; }
-      .grid, .skeleton-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-      .door, .skel-door { border-radius: 16px; padding: 8px; }
-      .door::after { inset: 5px; border-radius: 11px; }
-      .door-state { font-size: 0.48rem; letter-spacing: 0.14em; }
-      .filter-btn { padding: 9px 12px; font-size: 0.58rem; letter-spacing: 0.14em; }
-      .modal { padding: 24px 18px 20px; border-radius: 24px; }
-      .breeze-fab span.text { display: none; }
-      .breeze-fab { padding: 12px 14px; font-size: 0.9rem; }
-    }
+      .container { padding: 14px 12px 96px; }
+      .topbar { margin-bottom: 8px; }
+      .back-link { padding: 7px 12px; font-size: 0.58rem; }
 
-    @media (max-width: 390px) {
-      .grid, .skeleton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      header { padding: 14px 6px 14px; }
+      .eyebrow { padding: 5px 12px; font-size: 0.56rem; letter-spacing: 0.22em; margin-bottom: 10px; }
+      .title { font-size: clamp(1.95rem, 8.8vw, 2.5rem); }
+      .divider { margin: 12px auto; width: 84px; }
+      .subtitle { font-size: 0.98rem; line-height: 1.38; max-width: 310px; }
+      .play-hint { display: none; }
+
+      .progress-wrap { margin: 14px auto 18px; padding: 12px 15px; border-radius: 16px; }
+      .progress-meta { font-size: 0.56rem; margin-bottom: 7px; }
+      .countdown-hint { font-size: 0.54rem; margin-top: 8px; }
+
+      .filters-wrap { margin: 0 0 22px; gap: 8px; }
+      .filters { padding: 4px; }
+      .filter-thumb { top: 4px; bottom: 4px; left: 4px; }
+      .filter-btn { padding: 8px 11px; font-size: 0.54rem; letter-spacing: 0.12em; }
+      .search-shell { height: 38px; width: 38px; }
+      .search-btn { width: 36px; height: 36px; }
+
+      .grid, .skeleton-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .door, .skel-door { border-radius: 18px; padding: 10px 6px; gap: 4px; }
+      .door::after { display: none; }
+      .door-num { font-size: 1.65rem; }
+      .door-icon { font-size: 0.92rem; }
+      .door-check { top: 8px; right: 9px; font-size: 0.6rem; }
+      .door-state { font-size: 0.46rem; letter-spacing: 0.12em; }
+
+      .modal { padding: 24px 18px 18px; border-radius: 24px; }
+      .modal-message { font-size: 1.08rem; }
+      .modal-nav { gap: 8px; }
+      .nav-btn { flex: 1; text-align: center; padding: 10px 10px; }
+
+      footer { margin-top: 34px; padding-top: 18px; font-size: 0.94rem; }
+      .breeze-fab span.text { display: none; }
+      .breeze-fab { padding: 11px 13px; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -1788,7 +1813,7 @@
         { fill: "rgba(218, 132, 158, 0.84)", core: "rgba(232, 201, 142, 0.92)" }
       ];
 
-      const MAX_FLOWERS = 220;
+      const MAX_FLOWERS = isTouch ? 110 : 220;
       const flowers = [];
       const stars = [];
 
@@ -1933,7 +1958,7 @@
       }
 
       resize();
-      const initialCount = isTouch ? 56 : 78;
+      const initialCount = isTouch ? 32 : 76;
       for (let i = 0; i < initialCount; i++) {
         if (i < initialCount * 0.5) {
           const f = createFlower(Math.random() * W, H - 8, false);

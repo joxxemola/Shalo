@@ -896,14 +896,74 @@
     }
 
     @media (max-width: 600px) {
-      header { padding: 54px 8px 26px; }
-      .container { padding: 0 16px 108px; }
-      .featured-grid { grid-template-columns: 1fr; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .section-header { flex-direction: column; gap: 4px; }
-      .filter-btn { padding: 9px 14px; font-size: 0.6rem; }
+      header { padding: 38px 6px 18px; }
+      .eyebrow { padding: 5px 12px; font-size: 0.56rem; letter-spacing: 0.24em; margin-bottom: 14px; }
+      .title { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+      .divider { margin: 14px auto; width: 88px; }
+      .subtitle { font-size: 1rem; line-height: 1.42; max-width: 310px; }
+      .play-hint { display: none; }
+
+      .container { padding: 0 14px 96px; }
+      .filters-wrap { margin: 18px 0 28px; gap: 8px; }
+      .filters { padding: 4px; }
+      .filter-thumb { top: 4px; bottom: 4px; left: 4px; }
+      .filter-btn { padding: 8px 12px; font-size: 0.56rem; letter-spacing: 0.14em; }
+      .search-shell { height: 38px; width: 38px; }
+      .search-btn { width: 36px; height: 36px; }
+
+      .section { margin-bottom: 36px; }
+      .section-header {
+        flex-direction: row;
+        align-items: baseline;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+      .section-title { font-size: 1.32rem; }
+      .section-count { font-size: 0.54rem; letter-spacing: 0.16em; }
+
+      .highlight-banner { padding: 18px 18px 16px; gap: 14px; border-radius: 20px; }
+      .highlight-tag { font-size: 0.54rem; margin-bottom: 6px; }
+      .highlight-content h3 { font-size: 1.36rem; margin-bottom: 5px; }
+      .highlight-content p { font-size: 0.96rem; line-height: 1.38; }
+      .highlight-icon { font-size: 1.8rem; }
+      .highlight-meta { width: 100%; justify-content: space-between; }
+
+      .featured-grid { grid-template-columns: 1fr; gap: 14px; }
+      .featured-card { border-radius: 20px; }
+      .featured-badge { top: 10px; left: 10px; padding: 4px 10px; font-size: 0.52rem; }
+      .featured-body { padding: 15px 16px 16px; gap: 6px; }
+      .featured-body h3 { font-size: 1.24rem; }
+      .featured-body p {
+        font-size: 0.94rem;
+        line-height: 1.36;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .featured-actions { margin-top: 6px; gap: 8px; }
+      .btn-primary { padding: 9px 15px; font-size: 0.58rem; }
+      .btn-ghost { padding: 8px 12px; font-size: 0.56rem; }
+
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .card { padding: 15px 14px 13px; gap: 10px; border-radius: 18px; }
+      .card-top { margin-bottom: 8px; }
+      .card-icon { font-size: 1.25rem; }
+      .card-tag { font-size: 0.48rem; padding: 3px 7px; letter-spacing: 0.14em; }
+      .card h3 { font-size: 1.04rem; line-height: 1.2; margin-bottom: 3px; }
+      .card p {
+        font-size: 0.86rem;
+        line-height: 1.32;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .card-link { font-size: 0.54rem; letter-spacing: 0.16em; }
+
+      footer { padding: 22px 12px 10px; font-size: 0.94rem; }
       .breeze-fab span.text { display: none; }
-      .breeze-fab { padding: 12px 14px; font-size: 0.9rem; }
+      .breeze-fab { padding: 11px 13px; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -1463,7 +1523,7 @@
         { fill: "rgba(218, 132, 158, 0.84)", core: "rgba(232, 201, 142, 0.92)" }  // deep rose
       ];
 
-      const MAX_FLOWERS = 220;
+      const MAX_FLOWERS = isTouch ? 120 : 220;
       const flowers = [];
       const stars = [];
 
@@ -1622,7 +1682,7 @@
 
       // Seed initial flowers + a soft starter pile at the bottom
       resize();
-      const initialCount = isTouch ? 58 : 82;
+      const initialCount = isTouch ? 34 : 78;
       for (let i = 0; i < initialCount; i++) {
         if (i < initialCount * 0.52) {
           const f = createFlower(Math.random() * W, H - 8, false);
