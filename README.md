@@ -2,7 +2,6 @@
 
 ![Shalo Banner](assets/banner-shalo.jpg)
 
-# Shalo
 
 Colección de cartas interactivas, poemas, animaciones de flores y experiencias 3D creadas para **Salomé**.
 
