@@ -60,6 +60,7 @@ shalo/
 | [`Buenas_Noches.html`](cartas/Buenas_Noches.html) | *Noche Estrellada* | Página de buenas noches con cielo estrellado. |
 | [`Poemas.html`](cartas/Poemas.html) | *Cuaderno de poemas* | Colección de poemas. |
 | [`calendario-adviento/`](calendario-adviento/index.html) | *Calendario de Adviento* | 31 días que se desbloquean día a día con frases, fotos, vales y guardado automático de días abiertos. |
+| [`Feliz_Ano_2027.html`](cartas/Feliz_Ano_2027.html) | *Feliz Año Nuevo 2027* | Carta especial de fin de año para Salo (se desbloquea el 31 dic a las 10:00 PM). |
 
 ---
 

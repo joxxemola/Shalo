@@ -862,6 +862,76 @@
       transform: scale(0.94);
     }
 
+    /* Time-locked surprises (unlock Dec 31 at 10:00 PM) */
+    .time-locked {
+      opacity: 0.72;
+      border-color: rgba(232, 201, 142, 0.22) !important;
+      cursor: not-allowed;
+    }
+
+    .time-locked .featured-media img {
+      filter: blur(5px) brightness(0.55);
+      transform: scale(1.06);
+    }
+
+    .time-locked:hover .featured-media img {
+      transform: scale(1.06);
+    }
+
+    .time-locked .btn-primary {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(232, 201, 142, 0.34);
+      color: var(--rose-soft);
+      box-shadow: none;
+    }
+
+    .time-locked .card-link {
+      color: var(--gold-bright);
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .lock-shake {
+      animation: lockShake 0.36s ease;
+    }
+
+    .shalo-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(26, 9, 17, 0.94);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--spring);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .shalo-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Footer */
     footer {
       text-align: center;
@@ -1056,16 +1126,16 @@
       </div>
 
       <div class="featured-grid">
-        <article class="featured-card glass-surface">
-          <a class="featured-media" href="proyectos-3d/linternas-salo/index.html" aria-label="Abrir Noche de Linternas 3D">
+        <article class="featured-card glass-surface time-locked" data-unlock="2026-12-31T22:00:00-05:00" data-unlock-label="Noche de Linternas 3D" data-open-badge="Especial 31 dic · 3D" data-open-cta="Abrir experiencia →">
+          <a class="featured-media" href="proyectos-3d/linternas-salo/index.html" aria-label="Noche de Linternas 3D (se desbloquea el 31 dic a las 10:00 PM)">
             <img src="assets/preview-linternas-3d.jpg" alt="Vista previa de Noche de Linternas 3D" loading="lazy" />
-            <span class="featured-badge">Especial 31 dic · 3D</span>
+            <span class="featured-badge lock-badge">🔒 31 dic · 10:00 PM</span>
           </a>
           <div class="featured-body">
             <h3>Noche de Linternas 3D — Para Salo</h3>
-            <p>Linternas flotantes hechas con la palabra "salo", espiral de Año Nuevo, bote, lago reflejante, castillo y botón para lanzar deseos al cielo.</p>
+            <p>Linternas flotantes hechas con la palabra "salo", castillo, lago circular y deseos para el 2027.</p>
             <div class="featured-actions">
-              <a class="btn-primary" href="proyectos-3d/linternas-salo/index.html">Abrir experiencia →</a>
+              <a class="btn-primary lock-cta" href="proyectos-3d/linternas-salo/index.html">🔒 31 dic · 10:00 PM</a>
             </div>
           </div>
         </article>
@@ -1106,10 +1176,22 @@
     <section class="section" data-section="cartas">
       <div class="section-header">
         <h2 class="section-title">Cartas y mensajes</h2>
-        <span class="section-count">8 recuerdos</span>
+        <span class="section-count">9 recuerdos</span>
       </div>
 
       <div class="cards-grid">
+        <a class="card glass-surface time-locked" href="cartas/Feliz_Ano_2027.html" data-unlock="2026-12-31T22:00:00-05:00" data-unlock-label="Feliz Año Nuevo 2027" data-open-badge="Año Nuevo" data-open-cta="Leer carta →">
+          <div>
+            <div class="card-top">
+              <span class="card-icon">🎆</span>
+              <span class="card-tag lock-badge">🔒 31 dic · 10 PM</span>
+            </div>
+            <h3>Feliz Año Nuevo 2027</h3>
+            <p>Una carta especial despidiendo el 2026 y recibiendo el 2027 juntos.</p>
+          </div>
+          <span class="card-link lock-cta">🔒 31 dic · 10:00 PM</span>
+        </a>
+
         <a class="card glass-surface" href="cartas/Aniversario.html">
           <div>
             <div class="card-top">
@@ -1286,6 +1368,8 @@
     </footer>
   </main>
 
+  <div class="shalo-toast" id="shalo-toast" role="status" aria-live="polite"></div>
+
   <button class="breeze-fab" id="breeze-btn" type="button" aria-label="Lanzar una brisa a las flores" title="Lanzar una brisa">
     <span aria-hidden="true">🌬️</span>
     <span class="text">Brisa</span>
@@ -1313,6 +1397,65 @@
           requestAnimationFrame(() => positionThumb(filtersNav.querySelector(".filter-btn.active")));
         }
       }, 1500);
+
+      // ============================================================
+      // 0B. Time-lock gate (Dec 31 2026 at 10:00 PM Colombia GMT-5)
+      // ============================================================
+      const toastEl = document.getElementById("shalo-toast");
+      let toastTimer = null;
+      const lockedItems = Array.from(document.querySelectorAll("[data-unlock]"));
+
+      function formatCountdown(ms) {
+        const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
+        const days = Math.floor(totalMinutes / 1440);
+        const hours = Math.floor((totalMinutes % 1440) / 60);
+        const mins = totalMinutes % 60;
+        const parts = [];
+        if (days > 0) parts.push(`${days}d`);
+        if (hours > 0 || days > 0) parts.push(`${hours}h`);
+        parts.push(`${mins}m`);
+        return parts.join(" ");
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
+      }
+
+      function updateTimeLocks() {
+        const now = Date.now();
+        lockedItems.forEach(item => {
+          const unlockMs = new Date(item.dataset.unlock).getTime();
+          const unlocked = now >= unlockMs;
+          item.classList.toggle("time-locked", !unlocked);
+          if (unlocked) {
+            const badge = item.querySelector(".lock-badge");
+            if (badge && item.dataset.openBadge) badge.textContent = item.dataset.openBadge;
+            const cta = item.querySelector(".lock-cta");
+            if (cta && item.dataset.openCta) cta.textContent = item.dataset.openCta;
+          }
+        });
+      }
+
+      lockedItems.forEach(item => {
+        item.addEventListener("click", (e) => {
+          const unlockMs = new Date(item.dataset.unlock).getTime();
+          if (Date.now() < unlockMs) {
+            e.preventDefault();
+            e.stopPropagation();
+            item.classList.remove("lock-shake");
+            void item.offsetWidth;
+            item.classList.add("lock-shake");
+            const remaining = formatCountdown(unlockMs - Date.now());
+            showToast(`${item.dataset.unlockLabel} se desbloquea el 31 dic a las 10:00 PM ✨ (faltan ${remaining})`);
+          }
+        });
+      });
+
+      updateTimeLocks();
+      setInterval(updateTimeLocks, 30000);
 
       // ============================================================
       // 1. Segmented filter bar (clickable + swipeable/draggable pill)
