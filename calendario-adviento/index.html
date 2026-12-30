@@ -1371,12 +1371,14 @@
         dia: 31,
         tipo: "Carta",
         icono: "🎆",
-        titulo: "¡Feliz Año Nuevo, mi Shalo!",
-        mensaje: "Llegamos al último día del año.\n\nGracias por cada risa, cada abrazo, cada conversación y por hacer que este año valiera tanto la pena. Ojalá el próximo año nos siga encontrando juntos, creciendo y sumando momentos bonitos.\n\nTe amo mucho,\nJose.",
+        titulo: "¡Feliz Año Nuevo 2027, mi Shalo!",
+        mensaje: "Llegamos al último día del año, mi Salomé hermosa.\n\nGracias por cada risa, cada abrazo, cada conversación eterna y por hacer que el 2026 valiera tanto la pena. Admiro demasiado tu corazón y tu entrega en enfermería, y le pido a Diosito un 2027 lleno de salud, calma y sueños cumplidos para ti.\n\nCon todo mi amor hoy y siempre,\nTu Jose.",
         foto: "", // Para agregar foto: "fotos/dia-31.jpg"
-        extra: "✨ Sorpresa especial del 31: abre tu Noche de Linternas 3D abajo.",
+        extra: "✨ Esta noche a las 10:00 PM se abre tu sorpresa de fin de año: lee tu carta completa y lanza tus dos deseos en Noche de Linternas 3D.",
         enlace: "../proyectos-3d/linternas-salo/index.html",
-        enlaceTexto: "🏮 Abrir Noche de Linternas 3D →"
+        enlaceTexto: "🏮 Abrir Noche de Linternas 3D →",
+        enlaceSec: "../cartas/Feliz_Ano_2027.html",
+        enlaceSecTexto: "💌 Leer carta completa →"
       }
     ];
 
@@ -1437,8 +1439,11 @@
       window.addEventListener("load", () => setTimeout(revealContent, 600));
       setTimeout(revealContent, 1400);
 
-      // Date helpers
+      // Date helpers (el día 31 se desbloquea el 31 de diciembre de 2026 a las 10:00 PM hora Colombia)
       function getUnlockDate(dia) {
+        if (dia === 31) {
+          return new Date("2026-12-31T22:00:00-05:00");
+        }
         return new Date(CALENDAR_YEAR, CALENDAR_MONTH, dia, 0, 0, 0);
       }
 
@@ -1446,21 +1451,8 @@
         return Date.now() >= getUnlockDate(dia).getTime();
       }
 
-      function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-      }
-
-      function updateCountdown() {
-        const nextLocked = DIAS.find(item => !isDayUnlocked(item.dia));
-        if (!nextLocked) {
-          countdownHint.textContent = "✦ Todos los días ya están disponibles";
-          return;
-        }
-        const diff = getUnlockDate(nextLocked.dia).getTime() - Date.now();
-        const totalMinutes = Math.max(1, Math.ceil(diff / 60000));
+      function formatRemaining(ms) {
+        const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
         const days = Math.floor(totalMinutes / 1440);
         const hours = Math.floor((totalMinutes % 1440) / 60);
         const mins = totalMinutes % 60;
@@ -1468,7 +1460,31 @@
         if (days > 0) parts.push(`${days}d`);
         if (hours > 0 || days > 0) parts.push(`${hours}h`);
         parts.push(`${mins}m`);
-        countdownHint.textContent = `Próxima sorpresa: Día ${nextLocked.dia} · se abre en ${parts.join(" ")}`;
+        return parts.join(" ");
+      }
+
+      let hadLockedDay = DIAS.some(item => !isDayUnlocked(item.dia));
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      }
+
+      function updateCountdown() {
+        const nextLocked = DIAS.find(item => !isDayUnlocked(item.dia));
+        if (!nextLocked) {
+          countdownHint.textContent = "✦ Todos los días ya están disponibles";
+          if (hadLockedDay) {
+            hadLockedDay = false;
+            renderGrid();
+          }
+          return;
+        }
+        const diff = getUnlockDate(nextLocked.dia).getTime() - Date.now();
+        const extraHora = nextLocked.dia === 31 ? " (10:00 PM)" : "";
+        countdownHint.textContent = `Próxima sorpresa: Día ${nextLocked.dia}${extraHora} · se abre en ${formatRemaining(diff)}`;
       }
 
       // Saved state
@@ -1676,7 +1692,7 @@
             <span class="door-check" aria-hidden="true">✦</span>
             <span class="door-icon" aria-hidden="true">${unlocked ? (isOpen ? item.icono : "🎁") : "🔒"}</span>
             <span class="door-num">${item.dia}</span>
-            <span class="door-state">${unlocked ? (isOpen ? item.tipo : "Abrir") : `${item.dia} dic`}</span>
+            <span class="door-state">${unlocked ? (isOpen ? item.tipo : "Abrir") : (item.dia === 31 ? "31 · 10 PM" : `${item.dia} dic`)}</span>
           `;
 
           btn.addEventListener("pointermove", (e) => {
@@ -1690,9 +1706,12 @@
               btn.classList.remove("shake");
               void btn.offsetWidth;
               btn.classList.add("shake");
-              const diffDays = Math.max(1, Math.ceil((getUnlockDate(item.dia).getTime() - Date.now()) / 86400000));
-              const labelDia = diffDays === 1 ? "falta 1 día" : `faltan ${diffDays} días`;
-              showToast(`Este día se desbloquea el ${item.dia} de diciembre ✨ (${labelDia})`);
+              const remaining = formatRemaining(getUnlockDate(item.dia).getTime() - Date.now());
+              if (item.dia === 31) {
+                showToast(`La sorpresa del 31 se abre a las 10:00 PM ✨ (faltan ${remaining})`);
+              } else {
+                showToast(`Este día se desbloquea el ${item.dia} de diciembre ✨ (faltan ${remaining})`);
+              }
               return;
             }
             const rect = btn.getBoundingClientRect();
@@ -1727,15 +1746,27 @@
           modalExtra.classList.add("hidden");
         }
 
-        const existingLink = document.getElementById("modal-special-link");
+        const existingLink = document.getElementById("modal-special-links");
         if (existingLink) existingLink.remove();
-        if (item.enlace) {
-          const a = document.createElement("a");
-          a.id = "modal-special-link";
-          a.href = item.enlace;
-          a.textContent = item.enlaceTexto || "Abrir sorpresa →";
-          a.style.cssText = "display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 20px;border-radius:999px;text-decoration:none;font-family:'Tenor Sans',sans-serif;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;color:#1a0d16;background:linear-gradient(135deg,#ffe29e,#ffb654);box-shadow:0 6px 22px rgba(255,182,73,0.38);";
-          modalExtra.insertAdjacentElement("afterend", a);
+        if (item.enlace || item.enlaceSec) {
+          const wrap = document.createElement("div");
+          wrap.id = "modal-special-links";
+          wrap.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;";
+          if (item.enlace) {
+            const a = document.createElement("a");
+            a.href = item.enlace;
+            a.textContent = item.enlaceTexto || "Abrir sorpresa →";
+            a.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-family:'Tenor Sans',sans-serif;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#1a0d16;background:linear-gradient(135deg,#ffe29e,#ffb654);box-shadow:0 6px 22px rgba(255,182,73,0.38);";
+            wrap.appendChild(a);
+          }
+          if (item.enlaceSec) {
+            const b = document.createElement("a");
+            b.href = item.enlaceSec;
+            b.textContent = item.enlaceSecTexto || "Leer carta →";
+            b.style.cssText = "display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;text-decoration:none;font-family:'Tenor Sans',sans-serif;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:#f8eee6;border:1px solid rgba(232,201,142,0.5);background:rgba(255,255,255,0.06);";
+            wrap.appendChild(b);
+          }
+          modalExtra.insertAdjacentElement("afterend", wrap);
         }
 
         modalPhotoWrap.classList.add("hidden");
@@ -1802,7 +1833,7 @@
       updateCountdown();
       renderGrid();
       requestAnimationFrame(() => positionThumb(filtersNav.querySelector(".filter-btn.active")));
-      setInterval(updateCountdown, 60000);
+      setInterval(updateCountdown, 30000);
 
       // ============================================================
       // Soft Interactive Piling Flowers & Stars Canvas
