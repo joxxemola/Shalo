@@ -252,6 +252,10 @@
       gap: 10px;
     }
 
+    .actions[hidden] {
+      display: none;
+    }
+
     .btn-lantern {
       display: inline-flex;
       align-items: center;
@@ -303,11 +307,11 @@
 
   <main class="wrap">
     <article class="letter">
-      <span class="eyebrow">31 de diciembre · 10:00 PM</span>
+      <span class="eyebrow">31 de diciembre</span>
       <h1>Feliz Año Nuevo, mi Shalo</h1>
       <div class="divider"></div>
 
-      <div class="saludo">Mi Salomé hermosa,</div>
+      <div class="saludo">Mi Shalo,</div>
 
       <p>Llegamos al último día del año y, antes de que el reloj nos lleve al 2027, quería regalarte un rinconcito tranquilo solo para decirte gracias.</p>
 
@@ -323,10 +327,10 @@
 
       <div class="signature">
         Con todo mi amor hoy y siempre,
-        <span>Tu Jose ❤️</span>
+        <span>Tu Spider-Man ❤️</span>
       </div>
 
-      <div class="actions">
+      <div class="actions" id="letter-actions" hidden>
         <a class="btn-lantern" href="../proyectos-3d/linternas-salo/index.html">🏮 Abrir Noche de Linternas 3D →</a>
         <a class="btn-cal" href="../calendario-adviento/index.html">← Volver al calendario</a>
       </div>
@@ -335,6 +339,13 @@
 
   <script>
     (() => {
+      // Solo mostrar los botones inferiores si se abrió desde el calendario de adviento
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("from") === "calendario") {
+        const actions = document.getElementById("letter-actions");
+        if (actions) actions.hidden = false;
+      }
+
       const ambient = document.getElementById("ambient");
       const frag = document.createDocumentFragment();
       for (let i = 0; i < 42; i++) {
