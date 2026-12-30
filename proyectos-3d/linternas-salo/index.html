@@ -28,13 +28,12 @@
   <style>
     :root {
       --bg: #000000;
-      --fg: rgba(255, 248, 232, 0.94);
-      --muted: rgba(255, 235, 200, 0.62);
-      --glass: rgba(16, 10, 22, 0.66);
-      --border: rgba(255, 214, 138, 0.22);
+      --fg: rgba(255, 248, 232, 0.96);
+      --muted: rgba(255, 235, 200, 0.68);
+      --glass: rgba(14, 9, 20, 0.72);
+      --border: rgba(255, 214, 138, 0.24);
       --accent: #ffc25c;
-      --accent-soft: #ffe29e;
-      --violet: #b688eb;
+      --accent-soft: #ffe6a8;
     }
 
     * {
@@ -51,7 +50,7 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--fg);
-      font-family: Consolas, "SF Mono", "JetBrains Mono", Menlo, "Courier New", monospace;
+      font-family: "SF Mono", Consolas, "JetBrains Mono", Menlo, "Courier New", monospace;
       -webkit-font-smoothing: antialiased;
       user-select: none;
       -webkit-user-select: none;
@@ -68,9 +67,7 @@
       touch-action: none;
     }
 
-    #scene-canvas:active {
-      cursor: grabbing;
-    }
+    #scene-canvas:active { cursor: grabbing; }
 
     .hud-top {
       position: fixed;
@@ -96,8 +93,8 @@
     .hud-badge {
       pointer-events: auto;
       background: var(--glass);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 14px;
@@ -119,14 +116,14 @@
       flex-shrink: 0;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent), 0 0 18px var(--accent-soft);
+      box-shadow: 0 0 10px var(--accent);
     }
 
     .pill-btn {
       text-decoration: none;
       background: var(--glass);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 13px;
@@ -135,12 +132,12 @@
       color: var(--fg);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.25s ease;
+      transition: all 0.24s ease;
     }
 
     .pill-btn:hover {
       background: rgba(255, 194, 92, 0.18);
-      border-color: rgba(255, 226, 158, 0.6);
+      border-color: rgba(255, 226, 158, 0.65);
       transform: translateY(-1px);
     }
 
@@ -155,16 +152,16 @@
       width: min(90vw, 520px);
       font-family: Georgia, "Times New Roman", serif;
       transition: opacity 0.45s ease;
-      animation: fadein 2.2s ease 0.5s both;
+      animation: fadein 1.8s ease 0.35s both;
     }
 
     .dedication .title {
       display: block;
-      font-size: clamp(0.88rem, 2.5vw, 1.08rem);
-      letter-spacing: 0.22em;
+      font-size: clamp(0.88rem, 2.5vw, 1.1rem);
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(255, 245, 222, 0.94);
-      text-shadow: 0 0 14px rgba(255, 194, 92, 0.55);
+      color: rgba(255, 248, 228, 0.96);
+      text-shadow: 0 0 14px rgba(255, 194, 92, 0.5);
     }
 
     .dedication .title b {
@@ -177,7 +174,7 @@
       margin-top: 4px;
       font-size: clamp(0.76rem, 2vw, 0.9rem);
       font-style: italic;
-      color: rgba(235, 215, 248, 0.72);
+      color: rgba(235, 215, 248, 0.78);
     }
 
     @keyframes fadein {
@@ -187,13 +184,13 @@
 
     .toast {
       position: fixed;
-      top: calc(max(14px, env(safe-area-inset-top)) + 104px);
+      top: calc(max(14px, env(safe-area-inset-top)) + 102px);
       left: 50%;
       transform: translateX(-50%) translateY(-6px);
       padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(28, 16, 40, 0.82);
-      border: 1px solid rgba(255, 214, 138, 0.42);
+      background: rgba(28, 16, 40, 0.88);
+      border: 1px solid rgba(255, 214, 138, 0.48);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       font-size: 11px;
@@ -201,7 +198,7 @@
       color: var(--accent-soft);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
       z-index: 15;
       white-space: nowrap;
       max-width: 92vw;
@@ -209,10 +206,7 @@
       text-overflow: ellipsis;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .hud-bottom {
       position: fixed;
@@ -231,7 +225,7 @@
     .hud-hint {
       font-size: 10px;
       letter-spacing: 0.06em;
-      color: rgba(255, 238, 205, 0.48);
+      color: rgba(255, 238, 205, 0.52);
       text-align: center;
       pointer-events: none;
     }
@@ -246,8 +240,8 @@
 
     .btn {
       background: var(--glass);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 8px 14px;
@@ -256,31 +250,31 @@
       color: var(--fg);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.25s ease;
+      transition: all 0.24s ease;
     }
 
     .btn:hover {
       background: rgba(255, 194, 92, 0.16);
-      border-color: rgba(255, 226, 158, 0.52);
+      border-color: rgba(255, 226, 158, 0.55);
     }
 
     .btn.active {
       background: rgba(255, 194, 92, 0.24);
-      border-color: rgba(255, 226, 158, 0.68);
+      border-color: rgba(255, 226, 158, 0.72);
       color: #fff6de;
       box-shadow: 0 0 16px rgba(255, 180, 75, 0.25);
     }
 
     .btn-wish {
-      background: linear-gradient(135deg, rgba(255, 210, 120, 0.92), rgba(255, 162, 74, 0.92));
-      border-color: rgba(255, 244, 210, 0.9);
+      background: linear-gradient(135deg, #ffe29e, #ffb454);
+      border-color: rgba(255, 246, 218, 0.92);
       color: #1a0d16;
-      font-weight: 600;
+      font-weight: 700;
       box-shadow: 0 0 22px rgba(255, 182, 73, 0.42);
     }
 
     .btn-wish:hover {
-      background: linear-gradient(135deg, #ffe9b8, #ffb96b);
+      background: linear-gradient(135deg, #ffefc2, #ffc472);
       transform: translateY(-1px);
     }
 
@@ -337,11 +331,12 @@
   <script>
     (() => {
       const canvas = document.getElementById("scene-canvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
 
-      const WORDS_MAIN = ["salo", "love", "salo", "te amo", "salo", "2027"];
-      const SPIRAL_TEXT = "  FELIZ AÑO NUEVO · SALO · TE AMO · 2027 ·  ";
-      const WATER_WORDS = ["salo", "·", "~", "love", "·", "~", "✦", "·"];
+      const WORDS_LANTERN = ["salo", "SALO", "love", "salo", "te amo", "2027"];
+      const SPIRAL_A = "  FELIZ AÑO NUEVO · SALO · 2027 ·  ";
+      const SPIRAL_B = "  TE AMO · MI NIÑA · SALO · LOVE ·  ";
+      const WATER_GLYPHS = ["s", "a", "l", "o", "~", "·", "~", "✦"];
 
       let W = 0;
       let H = 0;
@@ -349,41 +344,39 @@
 
       const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 640;
 
-      // Camera state (3D spherical orbit)
+      // Camera state
       const cam = {
-        yaw: 0.25,
-        pitch: 0.24,
-        dist: 24,
-        targetYaw: 0.25,
-        targetPitch: 0.24,
-        targetDist: 24,
-        targetY: 2.8,
+        yaw: 0.24,
+        pitch: 0.21,
+        dist: 22.5,
+        targetYaw: 0.24,
+        targetPitch: 0.21,
+        targetDist: 22.5,
+        targetY: 2.6,
         autoSpin: true,
         macro: false
       };
 
-      // Intro reveal progress
       let introT = 0;
 
-      // Scene particles
+      // Scene collections
       let stars = [];
-      let lanterns = [];
-      let wishLanterns = [];
+      let shooters = [];
+      let mountains = [];
       let castlePoints = [];
       let boatPoints = [];
       let waterPoints = [];
-      let spiralPoints = [];
+      let waterLanterns = [];
+      let lanterns = [];
+      let wishLanterns = [];
+      let spiralA = [];
+      let spiralB = [];
 
-      function rand(a, b) {
-        return a + Math.random() * (b - a);
-      }
-
-      function pick(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
+      const rand = (a, b) => a + Math.random() * (b - a);
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
       function resize() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        DPR = Math.min(window.devicePixelRatio || 1, 2.5);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = Math.floor(W * DPR);
@@ -391,225 +384,347 @@
         ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       }
 
-      // 3D -> 2D perspective projection
       function project(x, y, z, cosY, sinY, cosP, sinP, fov) {
         const yOff = y - cam.targetY;
         const x1 = x * cosY - z * sinY;
         const z1 = x * sinY + z * cosY;
         const y2 = yOff * cosP - z1 * sinP;
         const z2 = yOff * sinP + z1 * cosP + cam.dist;
-        if (z2 < 0.8) return null;
+        if (z2 < 0.7) return null;
         const scale = fov / z2;
         return {
           sx: W * 0.5 + x1 * scale,
-          sy: H * 0.54 - y2 * scale,
+          sy: H * 0.55 - y2 * scale,
           z: z2,
           scale
         };
       }
 
-      // Build stars
+      // 1. Crisp starry sky
       function buildStars() {
         stars = [];
-        const count = isMobile ? 160 : 260;
+        const count = isMobile ? 260 : 420;
         for (let i = 0; i < count; i++) {
           const theta = Math.random() * Math.PI * 2;
-          const phi = Math.random() * Math.PI * 0.48;
+          const phi = Math.random() * Math.PI * 0.49;
           const r = 46;
           stars.push({
             x: r * Math.sin(phi) * Math.cos(theta),
-            y: r * Math.cos(phi) + 2,
+            y: r * Math.cos(phi) + 1.5,
             z: r * Math.sin(phi) * Math.sin(theta),
-            ch: Math.random() < 0.16 ? "✦" : (Math.random() < 0.5 ? "·" : "*"),
+            ch: Math.random() < 0.14 ? "✦" : (Math.random() < 0.45 ? "·" : (Math.random() < 0.7 ? "*" : "+")),
             phase: Math.random() * Math.PI * 2,
-            speed: rand(0.8, 2.2),
-            hue: Math.random() < 0.35 ? "232,201,142" : (Math.random() < 0.65 ? "225,215,255" : "248,206,224")
+            speed: rand(0.9, 2.6),
+            rgb: Math.random() < 0.34 ? "255,222,158" : (Math.random() < 0.68 ? "230,224,255" : "250,206,226")
           });
         }
       }
 
-      // Build sky lantern (sculpted out of glowing letters spelling "salo")
+      // 2. Distant mountain ridge ring made of ASCII peaks
+      function buildMountains() {
+        mountains = [];
+        const segs = isMobile ? 64 : 96;
+        for (let i = 0; i < segs; i++) {
+          const ang = (Math.PI * 2 * i) / segs;
+          const ridge = 2.0 + Math.abs(Math.sin(ang * 5)) * 3.8 + Math.abs(Math.cos(ang * 3 + 1.1)) * 2.4;
+          const rad = 28;
+          const x = Math.cos(ang) * rad;
+          const z = Math.sin(ang) * rad;
+          const levels = Math.ceil(ridge / 0.9);
+          for (let l = 0; l < levels; l++) {
+            const isTop = l === levels - 1;
+            mountains.push({
+              x,
+              y: -1.1 + l * 0.88,
+              z,
+              ch: isTop ? "▲" : (l % 2 === 0 ? "░" : "▒"),
+              rgb: isTop ? "128,104,178" : "58,42,96"
+            });
+          }
+        }
+      }
+
+      // 3. Detailed 3D sky lanterns sculpted with crisp "salo" lettering
       function createLantern(x, y, z, isWish = false) {
-        const rows = isWish ? 4 : 3;
-        const word = isWish ? "SALO" : pick(WORDS_MAIN);
+        const word = isWish ? "SALO" : pick(WORDS_LANTERN);
+        const rows = isWish ? 5 : 4;
+        const around = isWish ? 8 : 6;
+        const radius = isWish ? 0.62 : rand(0.36, 0.54);
+        const height = isWish ? 1.18 : rand(0.7, 0.98);
         const chars = [];
-        const radius = isWish ? 0.58 : rand(0.32, 0.48);
-        const height = isWish ? 1.05 : rand(0.62, 0.9);
-        const ringCount = isWish ? 5 : 4;
 
         for (let r = 0; r < rows; r++) {
-          const ry = ((r / (rows - 1)) - 0.5) * height;
-          const profile = 0.78 + 0.34 * Math.sin((r / (rows - 1)) * Math.PI);
-          for (let k = 0; k < ringCount; k++) {
-            const ang = (Math.PI * 2 * k) / ringCount + r * 0.35;
-            const ch = word[(r * ringCount + k) % word.length];
+          const t = r / (rows - 1);
+          const ry = (t - 0.5) * height;
+          const profile = 0.72 + 0.42 * Math.sin(t * Math.PI);
+          for (let k = 0; k < around; k++) {
+            const ang = (Math.PI * 2 * k) / around + r * 0.22;
             chars.push({
               lx: Math.cos(ang) * radius * profile,
               ly: ry,
               lz: Math.sin(ang) * radius * profile,
-              ch,
-              isCore: r === 0
+              ch: word[(r * around + k) % word.length],
+              isFlame: r === 0,
+              isTop: r === rows - 1
             });
           }
         }
+        // Bright inner flame core
+        chars.push({ lx: 0, ly: -height * 0.34, lz: 0, ch: "✦", isFlame: true, isCore: true });
 
         return {
-          x,
-          y,
-          z,
+          x, y, z,
           baseX: x,
           baseZ: z,
-          speedY: isWish ? rand(1.15, 1.45) : rand(0.35, 0.72),
-          swayAmp: isWish ? 0.45 : rand(0.28, 0.7),
-          swayFreq: rand(0.35, 0.75),
+          speedY: isWish ? rand(1.1, 1.38) : rand(0.3, 0.65),
+          swayAmp: isWish ? 0.4 : rand(0.25, 0.62),
+          swayFreq: rand(0.32, 0.72),
           phase: Math.random() * Math.PI * 2,
-          spin: rand(-0.35, 0.35),
+          spin: rand(-0.42, 0.42),
           rot: Math.random() * Math.PI * 2,
-          scale: isWish ? 1.35 : rand(0.82, 1.18),
+          scale: isWish ? 1.4 : rand(0.84, 1.2),
           isWish,
-          word,
           chars
         };
       }
 
       function buildLanterns() {
         lanterns = [];
-        const count = isMobile ? 42 : 70;
+        const count = isMobile ? 68 : 112;
         for (let i = 0; i < count; i++) {
-          const spread = rand(3.5, 22);
+          const spread = rand(3.2, 23);
+          const ang = Math.random() * Math.PI * 2;
+          lanterns.push(createLantern(Math.cos(ang) * spread, rand(-0.4, 18.5), Math.sin(ang) * spread, false));
+        }
+      }
+
+      // 4. Floating water lotus lanterns resting on the lake
+      function buildWaterLanterns() {
+        waterLanterns = [];
+        const count = isMobile ? 16 : 26;
+        for (let i = 0; i < count; i++) {
+          const spread = rand(4.2, 16.5);
           const ang = Math.random() * Math.PI * 2;
           const x = Math.cos(ang) * spread;
           const z = Math.sin(ang) * spread;
-          const y = rand(-0.5, 18);
-          lanterns.push(createLantern(x, y, z, false));
+          waterLanterns.push({
+            x,
+            z,
+            phase: Math.random() * Math.PI * 2,
+            word: i % 2 === 0 ? "SALO" : "LOVE"
+          });
         }
       }
 
-      // Build boat + couple silhouette + bow lantern made of letters
+      // 5. Dense wooden boat, cross-benches, bow lantern & Salo + Jose silhouette
       function buildBoat() {
         boatPoints = [];
-        const len = 3.2;
-        const word = "salo·love·";
+        const len = 3.6;
+        const hullText = "salo·love·2027·";
 
-        // Hull curves
-        for (let i = 0; i <= 26; i++) {
-          const u = (i / 26) * 2 - 1; // -1 to 1
+        for (let i = 0; i <= 42; i++) {
+          const u = (i / 42) * 2 - 1;
           const z = u * len;
-          const width = Math.max(0.08, (1 - u * u) * 1.15);
-          const ch = word[i % word.length];
-          boatPoints.push({ x: width, y: -0.6 + Math.abs(u) * 0.38, z, ch, col: "198,132,96" });
-          boatPoints.push({ x: -width, y: -0.6 + Math.abs(u) * 0.38, z, ch, col: "198,132,96" });
+          const wOuter = Math.max(0.06, (1 - u * u) * 1.28);
+          const ch = hullText[i % hullText.length];
+          const lift = Math.pow(Math.abs(u), 2.2) * 0.58;
+
+          // Upper gunwale
+          boatPoints.push({ x: wOuter, y: -0.46 + lift, z, ch, rgb: "224,158,112", bold: true });
+          boatPoints.push({ x: -wOuter, y: -0.46 + lift, z, ch, rgb: "224,158,112", bold: true });
+          // Mid hull
+          boatPoints.push({ x: wOuter * 0.88, y: -0.78 + lift * 0.6, z, ch: "=", rgb: "168,108,78" });
+          boatPoints.push({ x: -wOuter * 0.88, y: -0.78 + lift * 0.6, z, ch: "=", rgb: "168,108,78" });
+          // Keel waterline
           if (i % 2 === 0) {
-            boatPoints.push({ x: width * 0.72, y: -0.95 + Math.abs(u) * 0.25, z, ch: "~", col: "138,88,68" });
-            boatPoints.push({ x: -width * 0.72, y: -0.95 + Math.abs(u) * 0.25, z, ch: "~", col: "138,88,68" });
+            boatPoints.push({ x: wOuter * 0.62, y: -1.06 + lift * 0.35, z, ch: "~", rgb: "126,78,58" });
+            boatPoints.push({ x: -wOuter * 0.62, y: -1.06 + lift * 0.35, z, ch: "~", rgb: "126,78,58" });
           }
         }
 
-        // Bow lantern ("SALO")
-        const bow = "SALO";
-        for (let i = 0; i < bow.length; i++) {
-          const ang = (Math.PI * 2 * i) / bow.length;
+        // Cross benches
+        [-1.05, 0.45].forEach(bz => {
+          for (let bx = -0.95; bx <= 0.95; bx += 0.24) {
+            boatPoints.push({ x: bx, y: -0.52, z: bz, ch: "─", rgb: "194,132,94" });
+          }
+        });
+
+        // Curved prow tip
+        boatPoints.push({ x: 0, y: 0.28, z: -len - 0.1, ch: "✦", rgb: "255,226,156", glow: true, bold: true });
+        boatPoints.push({ x: 0, y: 0.04, z: -len - 0.02, ch: "/", rgb: "224,158,112", bold: true });
+
+        // Glowing brass lantern on the bow spelling "SALO"
+        const bowWord = "SALO";
+        for (let i = 0; i < 8; i++) {
+          const ang = (Math.PI * 2 * i) / 8;
           boatPoints.push({
-            x: Math.cos(ang) * 0.22,
-            y: 0.35 + (i % 2) * 0.14,
-            z: -len + 0.18 + Math.sin(ang) * 0.22,
-            ch: bow[i],
-            col: "255,222,140",
-            glow: true
+            x: Math.cos(ang) * 0.26,
+            y: 0.32 + (i % 2) * 0.22,
+            z: -len + 0.55 + Math.sin(ang) * 0.26,
+            ch: bowWord[i % bowWord.length],
+            rgb: "255,234,162",
+            glow: true,
+            bold: true
           });
         }
+        boatPoints.push({ x: 0, y: 0.42, z: -len + 0.55, ch: "★", rgb: "255,250,224", glow: true, bold: true });
 
-        // Silhouette of Salo & Jose seated together made of soft rose/gold characters
-        const fig = [
-          { x: -0.28, y: 0.05, z: 0.2, ch: "s", col: "240,192,218" },
-          { x: -0.28, y: 0.38, z: 0.2, ch: "a", col: "240,192,218" },
-          { x: -0.28, y: 0.72, z: 0.2, ch: "l", col: "248,214,228" },
-          { x: -0.28, y: 1.05, z: 0.2, ch: "o", col: "255,228,176" },
-          { x: 0.28, y: 0.05, z: 0.15, ch: "j", col: "198,178,242" },
-          { x: 0.28, y: 0.42, z: 0.15, ch: "o", col: "198,178,242" },
-          { x: 0.28, y: 0.78, z: 0.15, ch: "s", col: "218,200,252" },
-          { x: 0.28, y: 1.12, z: 0.15, ch: "e", col: "255,228,176" },
-          { x: 0, y: 1.38, z: 0.18, ch: "♡", col: "255,168,196", glow: true }
+        // Detailed Salo (rose/lavender dress) & Jose sitting together
+        const saloRows = [
+          { y: -0.18, w: 0.38, txt: "salo" },
+          { y: 0.08,  w: 0.32, txt: "salo" },
+          { y: 0.34,  w: 0.24, txt: "love" },
+          { y: 0.62,  w: 0.2,  txt: "salo" },
+          { y: 0.9,   w: 0.18, txt: "SALO" },
+          { y: 1.18,  w: 0.14, txt: "o" }
         ];
-        boatPoints.push(...fig);
+        saloRows.forEach((r, ri) => {
+          const n = r.txt.length;
+          for (let k = 0; k < n; k++) {
+            const ox = (k / Math.max(1, n - 1) - 0.5) * r.w * 2;
+            boatPoints.push({
+              x: -0.34 + ox,
+              y: r.y,
+              z: 0.25 + (ri === 0 ? Math.sin(k) * 0.14 : 0),
+              ch: r.txt[k],
+              rgb: ri >= 4 ? "255,226,184" : "242,188,218",
+              bold: ri >= 4,
+              glow: ri === 5
+            });
+          }
+        });
+
+        const joseRows = [
+          { y: -0.14, w: 0.3,  txt: "jose" },
+          { y: 0.14,  w: 0.26, txt: "jose" },
+          { y: 0.44,  w: 0.24, txt: "love" },
+          { y: 0.74,  w: 0.22, txt: "jose" },
+          { y: 1.04,  w: 0.18, txt: "JOSE" },
+          { y: 1.3,   w: 0.12, txt: "o" }
+        ];
+        joseRows.forEach((r, ri) => {
+          const n = r.txt.length;
+          for (let k = 0; k < n; k++) {
+            const ox = (k / Math.max(1, n - 1) - 0.5) * r.w * 2;
+            boatPoints.push({
+              x: 0.34 + ox,
+              y: r.y,
+              z: 0.2,
+              ch: r.txt[k],
+              rgb: ri >= 4 ? "255,228,184" : "188,166,242",
+              bold: ri >= 4,
+              glow: ri === 5
+            });
+          }
+        });
+
+        // Floating heart between them
+        boatPoints.push({ x: 0, y: 1.56, z: 0.22, ch: "♡", rgb: "255,152,190", glow: true, bold: true });
       }
 
-      // Build fairytale castle silhouette on the horizon
+      // 6. Rich fairytale castle silhouette on the horizon
       function buildCastle() {
         castlePoints = [];
-        const cx = -11;
-        const cz = -20;
+        const cx = -12;
+        const cz = -21;
 
         function addTower(ox, oz, h, r) {
-          for (let y = 0; y <= h; y += 0.95) {
-            for (let k = 0; k < 4; k++) {
-              const ang = (Math.PI * 2 * k) / 4;
-              const isWindow = y > 1.2 && k === 0 && Math.random() < 0.42;
+          const steps = 6;
+          for (let y = 0; y <= h; y += 0.78) {
+            for (let k = 0; k < steps; k++) {
+              const ang = (Math.PI * 2 * k) / steps;
+              const isWin = y > 1.2 && (k === 0 || k === 3) && Math.floor(y) % 2 === 0;
               castlePoints.push({
                 x: cx + ox + Math.cos(ang) * r,
-                y: y - 1.2,
+                y: y - 1.15,
                 z: cz + oz + Math.sin(ang) * r,
-                ch: isWindow ? "✦" : (Math.random() < 0.5 ? "█" : "▓"),
-                col: isWindow ? "255,214,132" : "118,96,162",
-                glow: isWindow
+                ch: isWin ? "✦" : (y > h - 1.0 ? "▀" : "▓"),
+                rgb: isWin ? "255,222,138" : "126,102,178",
+                bold: isWin,
+                glow: isWin
               });
             }
           }
-          // Spire
+          // Conical roof
+          for (let ry = 0; ry < 2.6; ry += 0.65) {
+            const rr = r * (1 - ry / 2.8);
+            for (let k = 0; k < 4; k++) {
+              const ang = (Math.PI * 2 * k) / 4;
+              castlePoints.push({
+                x: cx + ox + Math.cos(ang) * rr,
+                y: h - 0.35 + ry,
+                z: cz + oz + Math.sin(ang) * rr,
+                ch: "▲",
+                rgb: "168,136,222"
+              });
+            }
+          }
+          castlePoints.push({ x: cx + ox, y: h + 2.4, z: cz + oz, ch: "★", rgb: "255,232,162", glow: true, bold: true });
+        }
+
+        // Island base
+        for (let a = 0; a < 18; a++) {
+          const ang = (Math.PI * 2 * a) / 18;
           castlePoints.push({
-            x: cx + ox,
-            y: h - 0.1,
-            z: cz + oz,
-            ch: "▲",
-            col: "162,132,212"
-          });
-          castlePoints.push({
-            x: cx + ox,
-            y: h + 0.8,
-            z: cz + oz,
-            ch: "✦",
-            col: "255,220,148",
-            glow: true
+            x: cx + Math.cos(ang) * 4.9,
+            y: -1.1,
+            z: cz + Math.sin(ang) * 3.1,
+            ch: "▄",
+            rgb: "86,68,122"
           });
         }
 
-        addTower(0, 0, 8.8, 1.35);
-        addTower(-2.9, 1.1, 5.8, 0.95);
-        addTower(2.8, 0.9, 6.2, 0.95);
-        addTower(-1.6, -1.8, 6.8, 0.85);
-        addTower(1.8, -1.5, 5.2, 0.85);
+        addTower(0, 0, 9.2, 1.5);
+        addTower(-3.1, 1.1, 6.2, 1.05);
+        addTower(3.0, 0.9, 6.6, 1.05);
+        addTower(-1.7, -1.9, 7.2, 0.92);
+        addTower(1.9, -1.6, 5.6, 0.92);
+        addTower(-4.4, -0.2, 4.2, 0.78);
+        addTower(4.3, -0.4, 4.4, 0.78);
       }
 
-      // Build shimmering lake made of letters & "salo" reflections
+      // 7. Dense shimmering lake reflection
       function buildWater() {
         waterPoints = [];
-        const rings = isMobile ? 9 : 13;
+        const rings = isMobile ? 12 : 18;
         for (let r = 1; r <= rings; r++) {
-          const rad = 2.4 + r * 1.9;
-          const count = Math.floor(rad * (isMobile ? 1.7 : 2.3));
+          const rad = 2.0 + r * 1.4;
+          const count = Math.floor(rad * (isMobile ? 2.2 : 3.1));
           for (let i = 0; i < count; i++) {
-            const ang = (Math.PI * 2 * i) / count + r * 0.17;
+            const ang = (Math.PI * 2 * i) / count + r * 0.14;
+            const ch = pick(WATER_GLYPHS);
             waterPoints.push({
               x: Math.cos(ang) * rad,
               z: Math.sin(ang) * rad,
-              ch: pick(WATER_WORDS),
+              ch,
               phase: Math.random() * Math.PI * 2,
-              isWord: Math.random() < 0.25
+              isLetter: ch !== "~" && ch !== "·"
             });
           }
         }
       }
 
-      // Build ascending spiral text ribbon: "FELIZ AÑO NUEVO · SALO · TE AMO · 2027"
-      function buildSpiral() {
-        spiralPoints = [];
-        const total = isMobile ? 95 : 135;
+      // 8. Double intertwined ascending text spirals
+      function buildSpirals() {
+        spiralA = [];
+        spiralB = [];
+        const total = isMobile ? 110 : 165;
         for (let i = 0; i < total; i++) {
-          const t = i / total;
-          spiralPoints.push({
-            t,
-            ch: SPIRAL_TEXT[i % SPIRAL_TEXT.length],
-            turns: 2.8
+          spiralA.push({ t: i / total, ch: SPIRAL_A[i % SPIRAL_A.length], turns: 3.0 });
+          spiralB.push({ t: i / total, ch: SPIRAL_B[i % SPIRAL_B.length], turns: 3.0 });
+        }
+      }
+
+      // Shooting star generator
+      function maybeSpawnShooter() {
+        if (Math.random() < 0.008 && shooters.length < 2) {
+          shooters.push({
+            x: rand(-26, 20),
+            y: rand(14, 24),
+            z: rand(-30, -18),
+            vx: rand(14, 22),
+            vy: rand(-5, -2.5),
+            life: 1.0
           });
         }
       }
@@ -624,20 +739,18 @@
       }
 
       function launchWish() {
-        const w = createLantern(rand(-0.5, 0.5), 1.4, -2.5 + rand(-0.3, 0.3), true);
-        wishLanterns.push(w);
-        if (wishLanterns.length > 18) wishLanterns.shift();
+        wishLanterns.push(createLantern(rand(-0.6, 0.6), 1.35, -2.4 + rand(-0.4, 0.4), true));
+        if (wishLanterns.length > 22) wishLanterns.shift();
         showToast("✨ Un deseo para Salo se eleva hacia las estrellas");
       }
 
       // Controls
       document.getElementById("btn-wish").addEventListener("click", launchWish);
-
       document.getElementById("btn-replay").addEventListener("click", () => {
         introT = 0;
-        cam.targetYaw = 0.25;
-        cam.targetPitch = 0.24;
-        cam.targetDist = 24;
+        cam.targetYaw = 0.24;
+        cam.targetPitch = 0.21;
+        cam.targetDist = 22.5;
         cam.macro = false;
         document.getElementById("btn-macro").classList.remove("active");
       });
@@ -652,8 +765,8 @@
       btnMacro.addEventListener("click", () => {
         cam.macro = !cam.macro;
         btnMacro.classList.toggle("active", cam.macro);
-        cam.targetDist = cam.macro ? 10.2 : 24;
-        cam.targetPitch = cam.macro ? 0.1 : 0.24;
+        cam.targetDist = cam.macro ? 9.4 : 22.5;
+        cam.targetPitch = cam.macro ? 0.09 : 0.21;
       });
 
       const btnUi = document.getElementById("btn-ui");
@@ -672,7 +785,7 @@
       let lastY = 0;
       let dragMoved = false;
       let pinchStartDist = 0;
-      let pinchStartZoom = 24;
+      let pinchStartZoom = 22.5;
 
       canvas.addEventListener("pointerdown", (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -694,15 +807,13 @@
       }, { passive: true });
 
       window.addEventListener("pointerup", () => {
-        if (dragging && !dragMoved) {
-          launchWish();
-        }
+        if (dragging && !dragMoved) launchWish();
         dragging = false;
       });
 
       canvas.addEventListener("wheel", (e) => {
         e.preventDefault();
-        cam.targetDist = Math.max(7.5, Math.min(38, cam.targetDist + e.deltaY * 0.015));
+        cam.targetDist = Math.max(6.8, Math.min(36, cam.targetDist + e.deltaY * 0.015));
       }, { passive: false });
 
       canvas.addEventListener("touchstart", (e) => {
@@ -719,19 +830,19 @@
         if (e.touches.length === 2 && pinchStartDist > 0) {
           const dx = e.touches[0].clientX - e.touches[1].clientX;
           const dy = e.touches[0].clientY - e.touches[1].clientY;
-          const dist = Math.hypot(dx, dy);
-          cam.targetDist = Math.max(7.5, Math.min(38, pinchStartZoom * (pinchStartDist / dist)));
+          cam.targetDist = Math.max(6.8, Math.min(36, pinchStartZoom * (pinchStartDist / Math.hypot(dx, dy))));
         }
       }, { passive: true });
 
-      // Initialize
       resize();
       buildStars();
+      buildMountains();
       buildLanterns();
+      buildWaterLanterns();
       buildBoat();
       buildCastle();
       buildWater();
-      buildSpiral();
+      buildSpirals();
       window.addEventListener("resize", resize);
 
       let lastTime = performance.now();
@@ -741,39 +852,34 @@
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
         elapsed += dt;
-        introT = Math.min(1, introT + dt * 0.45);
+        introT = Math.min(1, introT + dt * 0.55);
         const easeIntro = 1 - Math.pow(1 - introT, 3);
 
-        if (cam.autoSpin && !dragging) {
-          cam.targetYaw += dt * 0.085;
-        }
-
-        // Smooth camera damping
-        cam.yaw += (cam.targetYaw - cam.yaw) * 0.08;
-        cam.pitch += (cam.targetPitch - cam.pitch) * 0.08;
-        cam.dist += (cam.targetDist - cam.dist) * 0.08;
+        if (cam.autoSpin && !dragging) cam.targetYaw += dt * 0.08;
+        cam.yaw += (cam.targetYaw - cam.yaw) * 0.085;
+        cam.pitch += (cam.targetPitch - cam.pitch) * 0.085;
+        cam.dist += (cam.targetDist - cam.dist) * 0.085;
 
         const cosY = Math.cos(cam.yaw);
         const sinY = Math.sin(cam.yaw);
         const cosP = Math.cos(cam.pitch);
         const sinP = Math.sin(cam.pitch);
-        const fov = Math.min(W, H) * 0.92;
+        const fov = Math.min(W, H) * 0.94;
 
-        // Pure black midnight background + delicate horizon nebula glow
+        // Crisp pure-black midnight sky + subtle violet horizon glow
         ctx.fillStyle = "#000000";
         ctx.fillRect(0, 0, W, H);
 
-        const glow = ctx.createRadialGradient(W * 0.5, H * 0.62, 10, W * 0.5, H * 0.62, Math.max(W, H) * 0.55);
-        glow.addColorStop(0, "rgba(110, 52, 130, 0.22)");
-        glow.addColorStop(0.45, "rgba(42, 18, 62, 0.14)");
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = glow;
+        const horizonGlow = ctx.createRadialGradient(W * 0.5, H * 0.62, 10, W * 0.5, H * 0.62, Math.max(W, H) * 0.56);
+        horizonGlow.addColorStop(0, "rgba(124, 58, 146, 0.2)");
+        horizonGlow.addColorStop(0.42, "rgba(44, 18, 66, 0.13)");
+        horizonGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = horizonGlow;
         ctx.fillRect(0, 0, W, H);
 
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        // Collect all drawable text items for depth sorting
         const drawList = [];
 
         // 1. Stars
@@ -781,38 +887,99 @@
           const s = stars[i];
           const p = project(s.x, s.y, s.z, cosY, sinY, cosP, sinP, fov);
           if (!p) continue;
-          const alpha = (0.28 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase + elapsed * s.speed))) * easeIntro;
+          const a = (0.34 + 0.62 * (0.5 + 0.5 * Math.sin(s.phase + elapsed * s.speed))) * easeIntro;
           drawList.push({
-            z: p.z + 50,
+            z: p.z + 60,
             sx: p.sx,
             sy: p.sy,
-            size: Math.max(7, 13 * (fov / 720) * (18 / p.z)),
+            size: Math.max(8, Math.min(15, 0.42 * p.scale * 1.4)),
             ch: s.ch,
-            color: `rgba(${s.hue},${alpha.toFixed(3)})`,
-            bold: false
+            color: `rgba(${s.rgb},${a.toFixed(3)})`,
+            bold: s.ch === "✦"
           });
         }
 
-        // 2. Water reflection ("salo", "~", "·")
+        // 2. Shooting stars
+        maybeSpawnShooter();
+        for (let i = shooters.length - 1; i >= 0; i--) {
+          const sh = shooters[i];
+          sh.x += sh.vx * dt;
+          sh.y += sh.vy * dt;
+          sh.life -= dt * 1.25;
+          if (sh.life <= 0) {
+            shooters.splice(i, 1);
+            continue;
+          }
+          const trail = ["✦", "─", "·", "·"];
+          for (let k = 0; k < trail.length; k++) {
+            const p = project(sh.x - k * 0.9, sh.y + k * 0.2, sh.z, cosY, sinY, cosP, sinP, fov);
+            if (!p) continue;
+            drawList.push({
+              z: p.z + 55,
+              sx: p.sx,
+              sy: p.sy,
+              size: 13 - k * 1.5,
+              ch: trail[k],
+              color: `rgba(255,244,210,${(sh.life * (1 - k * 0.22)).toFixed(3)})`,
+              bold: k === 0,
+              glow: k === 0
+            });
+          }
+        }
+
+        // 3. Mountains
+        for (let i = 0; i < mountains.length; i++) {
+          const m = mountains[i];
+          const p = project(m.x, m.y, m.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(8, Math.min(17, 0.62 * p.scale)),
+            ch: m.ch,
+            color: `rgba(${m.rgb},${(0.45 * easeIntro).toFixed(3)})`
+          });
+        }
+
+        // 4. Shimmering lake
         for (let i = 0; i < waterPoints.length; i++) {
           const wp = waterPoints[i];
           const wy = -1.25 + Math.sin(wp.phase + elapsed * 1.15) * 0.08;
           const p = project(wp.x, wy, wp.z, cosY, sinY, cosP, sinP, fov);
           if (!p) continue;
-          const shimmer = 0.22 + 0.34 * (0.5 + 0.5 * Math.sin(wp.phase + elapsed * 1.5));
-          const col = wp.isWord ? "255,204,122" : "158,118,196";
+          const shimmer = (wp.isLetter ? 0.36 : 0.24) + 0.32 * (0.5 + 0.5 * Math.sin(wp.phase + elapsed * 1.6));
+          const rgb = wp.isLetter ? "255,208,128" : "152,116,196";
           drawList.push({
             z: p.z,
             sx: p.sx,
             sy: p.sy,
-            size: Math.max(7, Math.min(18, 0.42 * p.scale)),
+            size: Math.max(7.5, Math.min(17, 0.38 * p.scale)),
             ch: wp.ch,
-            color: `rgba(${col},${(shimmer * easeIntro).toFixed(3)})`,
-            bold: false
+            color: `rgba(${rgb},${(shimmer * easeIntro).toFixed(3)})`,
+            bold: wp.isLetter
           });
         }
 
-        // 3. Fairytale castle silhouette
+        // 5. Floating water lanterns on the lake
+        for (let i = 0; i < waterLanterns.length; i++) {
+          const wl = waterLanterns[i];
+          const wy = -1.06 + Math.sin(wl.phase + elapsed * 1.2) * 0.07;
+          const p = project(wl.x, wy, wl.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(8, Math.min(18, 0.42 * p.scale)),
+            ch: wl.word[Math.floor(elapsed + i) % wl.word.length],
+            color: `rgba(255,232,158,${(0.95 * easeIntro).toFixed(3)})`,
+            bold: true,
+            glow: true
+          });
+        }
+
+        // 6. Fairytale castle
         for (let i = 0; i < castlePoints.length; i++) {
           const cp = castlePoints[i];
           const p = project(cp.x, cp.y, cp.z, cosY, sinY, cosP, sinP, fov);
@@ -821,16 +988,16 @@
             z: p.z,
             sx: p.sx,
             sy: p.sy,
-            size: Math.max(7, Math.min(20, 0.55 * p.scale)),
+            size: Math.max(8, Math.min(20, 0.56 * p.scale)),
             ch: cp.ch,
-            color: `rgba(${cp.col},${((cp.glow ? 0.92 : 0.58) * easeIntro).toFixed(3)})`,
-            bold: !!cp.glow,
+            color: `rgba(${cp.rgb},${((cp.glow ? 0.96 : 0.64) * easeIntro).toFixed(3)})`,
+            bold: !!cp.bold,
             glow: !!cp.glow
           });
         }
 
-        // 4. Boat + Salo & Jose + bow lantern
-        const boatBob = Math.sin(elapsed * 0.9) * 0.08;
+        // 7. Wooden boat + Salo & Jose + bow lantern
+        const boatBob = Math.sin(elapsed * 0.9) * 0.075;
         for (let i = 0; i < boatPoints.length; i++) {
           const bp = boatPoints[i];
           const p = project(bp.x, bp.y + boatBob, bp.z, cosY, sinY, cosP, sinP, fov);
@@ -839,71 +1006,72 @@
             z: p.z,
             sx: p.sx,
             sy: p.sy,
-            size: Math.max(8, Math.min(24, 0.52 * p.scale)),
+            size: Math.max(8.5, Math.min(24, 0.48 * p.scale)),
             ch: bp.ch,
-            color: `rgba(${bp.col},${((bp.glow ? 0.98 : 0.86) * easeIntro).toFixed(3)})`,
-            bold: !!bp.glow,
+            color: `rgba(${bp.rgb},${((bp.glow ? 1 : 0.9) * easeIntro).toFixed(3)})`,
+            bold: !!bp.bold,
             glow: !!bp.glow
           });
         }
 
-        // 5. Spiraling ribbon: "FELIZ AÑO NUEVO · SALO · TE AMO · 2027"
-        for (let i = 0; i < spiralPoints.length; i++) {
-          const sp = spiralPoints[i];
-          const progress = (sp.t + elapsed * 0.045) % 1;
-          const ang = progress * Math.PI * 2 * sp.turns + elapsed * 0.14;
-          const rad = 5.4 + Math.sin(progress * Math.PI) * 3.8;
-          const sy = -0.3 + progress * 12.8;
-          const sx = Math.cos(ang) * rad;
-          const sz = Math.sin(ang) * rad;
-          const p = project(sx, sy, sz, cosY, sinY, cosP, sinP, fov);
-          if (!p) continue;
-          const fade = Math.sin(progress * Math.PI) * easeIntro;
-          const isHighlight = sp.ch === "S" || sp.ch === "A" || sp.ch === "L" || sp.ch === "O" || sp.ch === "2" || sp.ch === "0" || sp.ch === "7";
-          drawList.push({
-            z: p.z,
-            sx: p.sx,
-            sy: p.sy,
-            size: Math.max(9, Math.min(26, 0.62 * p.scale)),
-            ch: sp.ch,
-            color: isHighlight
-              ? `rgba(255,232,162,${(0.95 * fade).toFixed(3)})`
-              : `rgba(243,198,216,${(0.72 * fade).toFixed(3)})`,
-            bold: isHighlight,
-            glow: isHighlight
-          });
-        }
+        // 8. Double intertwined ascending spirals
+        const queueSpiral = (arr, phaseOffset, speed, colA, colB) => {
+          for (let i = 0; i < arr.length; i++) {
+            const sp = arr[i];
+            const progress = (sp.t + elapsed * speed) % 1;
+            const ang = progress * Math.PI * 2 * sp.turns + elapsed * 0.14 + phaseOffset;
+            const rad = 5.4 + Math.sin(progress * Math.PI) * 3.8;
+            const sy = -0.2 + progress * 13.2;
+            const p = project(Math.cos(ang) * rad, sy, Math.sin(ang) * rad, cosY, sinY, cosP, sinP, fov);
+            if (!p) continue;
+            const fade = Math.sin(progress * Math.PI) * easeIntro;
+            const hi = "SALO2027".includes(sp.ch);
+            drawList.push({
+              z: p.z,
+              sx: p.sx,
+              sy: p.sy,
+              size: Math.max(9.5, Math.min(24, 0.58 * p.scale)),
+              ch: sp.ch,
+              color: hi
+                ? `rgba(${colA},${(0.98 * fade).toFixed(3)})`
+                : `rgba(${colB},${(0.78 * fade).toFixed(3)})`,
+              bold: hi,
+              glow: hi
+            });
+          }
+        };
+        queueSpiral(spiralA, 0, 0.04, "255,234,162", "248,200,218");
+        queueSpiral(spiralB, Math.PI, 0.036, "255,222,188", "202,172,248");
 
-        // 6. Floating Sky Lanterns + Wish Lanterns
-        const updateAndQueue = (list, isWishList) => {
+        // 9. Detailed floating lanterns + wish lanterns
+        const queueLanterns = (list, isWishList) => {
           for (let i = list.length - 1; i >= 0; i--) {
             const l = list[i];
             l.y += l.speedY * dt;
             l.rot += l.spin * dt;
             l.x = l.baseX + Math.sin(elapsed * l.swayFreq + l.phase) * l.swayAmp;
 
-            if (!isWishList && l.y > 19) {
-              l.y = -0.8;
-            } else if (isWishList && l.y > 24) {
+            if (!isWishList && l.y > 19.5) {
+              l.y = -0.6;
+            } else if (isWishList && l.y > 24.5) {
               list.splice(i, 1);
               continue;
             }
 
             const cr = Math.cos(l.rot);
             const sr = Math.sin(l.rot);
-            const alphaBase = isWishList ? 1 : (Math.sin(Math.min(1, (l.y + 1) / 20) * Math.PI) * 0.92 + 0.08);
-            const finalAlpha = Math.min(1, alphaBase) * easeIntro;
+            const alpha = (isWishList ? 1 : (Math.sin(Math.min(1, (l.y + 1) / 20.5) * Math.PI) * 0.9 + 0.1)) * easeIntro;
 
-            // Subtle warm halo behind lantern center
+            // Subtle crisp ambient glow behind center only
             const cp = project(l.x, l.y, l.z, cosY, sinY, cosP, sinP, fov);
-            if (cp && cp.sx > -80 && cp.sx < W + 80 && cp.sy > -80 && cp.sy < H + 80) {
-              const haloR = Math.max(12, Math.min(84, (isWishList ? 2.1 : 1.45) * cp.scale));
-              const hg = ctx.createRadialGradient(cp.sx, cp.sy, 0, cp.sx, cp.sy, haloR);
-              hg.addColorStop(0, isWishList ? `rgba(255,226,142,${(0.32 * finalAlpha).toFixed(3)})` : `rgba(255,180,72,${(0.2 * finalAlpha).toFixed(3)})`);
+            if (cp && cp.sx > -70 && cp.sx < W + 70 && cp.sy > -70 && cp.sy < H + 70) {
+              const hr = Math.max(12, Math.min(72, (isWishList ? 1.9 : 1.25) * cp.scale));
+              const hg = ctx.createRadialGradient(cp.sx, cp.sy, 0, cp.sx, cp.sy, hr);
+              hg.addColorStop(0, isWishList ? `rgba(255,224,136,${(0.28 * alpha).toFixed(3)})` : `rgba(255,178,70,${(0.16 * alpha).toFixed(3)})`);
               hg.addColorStop(1, "rgba(0,0,0,0)");
               ctx.fillStyle = hg;
               ctx.beginPath();
-              ctx.arc(cp.sx, cp.sy, haloR, 0, Math.PI * 2);
+              ctx.arc(cp.sx, cp.sy, hr, 0, Math.PI * 2);
               ctx.fill();
             }
 
@@ -914,41 +1082,47 @@
               const ry = c.ly * l.scale;
               const p = project(l.x + rx, l.y + ry, l.z + rz, cosY, sinY, cosP, sinP, fov);
               if (!p) continue;
-              const col = isWishList
-                ? (c.isCore ? "255,250,224" : "255,212,118")
-                : (c.isCore ? "255,244,196" : "255,178,76");
+              const rgb = c.isCore
+                ? "255,252,226"
+                : (isWishList ? "255,224,132" : (c.isFlame ? "255,240,188" : (c.isTop ? "255,162,72" : "255,196,92")));
               drawList.push({
                 z: p.z,
                 sx: p.sx,
                 sy: p.sy,
-                size: Math.max(8, Math.min(26, (isWishList ? 0.56 : 0.44) * p.scale)),
+                size: Math.max(8, Math.min(24, (isWishList ? 0.5 : 0.4) * p.scale)),
                 ch: c.ch,
-                color: `rgba(${col},${finalAlpha.toFixed(3)})`,
-                bold: isWishList || c.isCore,
-                glow: isWishList
+                color: `rgba(${rgb},${alpha.toFixed(3)})`,
+                bold: isWishList || c.isCore || c.isFlame,
+                glow: isWishList || c.isCore
               });
             }
           }
         };
 
-        updateAndQueue(lanterns, false);
-        updateAndQueue(wishLanterns, true);
+        queueLanterns(lanterns, false);
+        queueLanterns(wishLanterns, true);
 
         // Depth sort far -> near
         drawList.sort((a, b) => b.z - a.z);
 
+        // Crisp pixel-snapped drawing (tight shadowBlur only on focal points)
+        let lastGlow = false;
         for (let i = 0; i < drawList.length; i++) {
           const d = drawList[i];
           if (d.sx < -40 || d.sx > W + 40 || d.sy < -40 || d.sy > H + 40) continue;
-          ctx.font = `${d.bold ? "700" : "500"} ${d.size.toFixed(1)}px Consolas, "SF Mono", "Courier New", monospace`;
+          ctx.font = `${d.bold ? "700" : "600"} ${Math.round(d.size)}px "SF Mono", Consolas, "Courier New", monospace`;
           ctx.fillStyle = d.color;
-          if (d.glow) {
-            ctx.shadowColor = "rgba(255, 198, 98, 0.72)";
-            ctx.shadowBlur = 10;
-          } else {
-            ctx.shadowBlur = 0;
+          const wantGlow = !!d.glow;
+          if (wantGlow !== lastGlow) {
+            if (wantGlow) {
+              ctx.shadowColor = "rgba(255, 206, 112, 0.72)";
+              ctx.shadowBlur = 5;
+            } else {
+              ctx.shadowBlur = 0;
+            }
+            lastGlow = wantGlow;
           }
-          ctx.fillText(d.ch, d.sx, d.sy);
+          ctx.fillText(d.ch, Math.round(d.sx), Math.round(d.sy));
         }
         ctx.shadowBlur = 0;
 
