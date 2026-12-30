@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Noche de Linternas 3D — Para Salo</title>
+
+  <!-- Vista previa para WhatsApp / redes -->
+  <meta name="description" content="Una noche de linternas 3D hecha de letras con la palabra 'salo', bote, lago, castillo y deseos para el 2027. ✨🏮" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Shalo" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:title" content="Noche de Linternas 3D · Para Salo" />
+  <meta property="og:description" content="Una noche de linternas 3D hecha de letras con la palabra 'salo', bote, lago, castillo y deseos para el 2027. ✨🏮" />
+  <meta property="og:url" content="https://joxxemola.github.io/Shalo/proyectos-3d/linternas-salo/" />
+  <meta property="og:image" content="https://joxxemola.github.io/Shalo/assets/preview-linternas-3d.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Noche de Linternas 3D · Para Salo" />
+  <meta name="twitter:description" content="Una noche de linternas 3D hecha de letras con la palabra 'salo', bote, lago, castillo y deseos para el 2027. ✨🏮" />
+  <meta name="twitter:image" content="https://joxxemola.github.io/Shalo/assets/preview-linternas-3d.jpg" />
+
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: rgba(255, 248, 232, 0.94);
+      --muted: rgba(255, 235, 200, 0.62);
+      --glass: rgba(16, 10, 22, 0.66);
+      --border: rgba(255, 214, 138, 0.22);
+      --accent: #ffc25c;
+      --accent-soft: #ffe29e;
+      --violet: #b688eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: Consolas, "SF Mono", "JetBrains Mono", Menlo, "Courier New", monospace;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    #scene-canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scene-canvas:active {
+      cursor: grabbing;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: max(14px, env(safe-area-inset-left));
+      right: max(14px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.45s ease;
+    }
+
+    .hud-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .hud-badge {
+      pointer-events: auto;
+      background: var(--glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100vw - 185px);
+    }
+
+    .hud-badge .dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent), 0 0 18px var(--accent-soft);
+    }
+
+    .pill-btn {
+      text-decoration: none;
+      background: var(--glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--fg);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(255, 194, 92, 0.18);
+      border-color: rgba(255, 226, 158, 0.6);
+      transform: translateY(-1px);
+    }
+
+    .dedication {
+      position: fixed;
+      top: calc(max(14px, env(safe-area-inset-top)) + 48px);
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 9;
+      width: min(90vw, 520px);
+      font-family: Georgia, "Times New Roman", serif;
+      transition: opacity 0.45s ease;
+      animation: fadein 2.2s ease 0.5s both;
+    }
+
+    .dedication .title {
+      display: block;
+      font-size: clamp(0.88rem, 2.5vw, 1.08rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 245, 222, 0.94);
+      text-shadow: 0 0 14px rgba(255, 194, 92, 0.55);
+    }
+
+    .dedication .title b {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .dedication .sub {
+      display: block;
+      margin-top: 4px;
+      font-size: clamp(0.76rem, 2vw, 0.9rem);
+      font-style: italic;
+      color: rgba(235, 215, 248, 0.72);
+    }
+
+    @keyframes fadein {
+      from { opacity: 0; transform: translateX(-50%) translateY(-6px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(max(14px, env(safe-area-inset-top)) + 104px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(28, 16, 40, 0.82);
+      border: 1px solid rgba(255, 214, 138, 0.42);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--accent-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      z-index: 15;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hud-bottom {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      z-index: 10;
+      width: min(96vw, 620px);
+      transition: opacity 0.45s ease;
+    }
+
+    .hud-hint {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 238, 205, 0.48);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    .btn {
+      background: var(--glass);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--fg);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 194, 92, 0.16);
+      border-color: rgba(255, 226, 158, 0.52);
+    }
+
+    .btn.active {
+      background: rgba(255, 194, 92, 0.24);
+      border-color: rgba(255, 226, 158, 0.68);
+      color: #fff6de;
+      box-shadow: 0 0 16px rgba(255, 180, 75, 0.25);
+    }
+
+    .btn-wish {
+      background: linear-gradient(135deg, rgba(255, 210, 120, 0.92), rgba(255, 162, 74, 0.92));
+      border-color: rgba(255, 244, 210, 0.9);
+      color: #1a0d16;
+      font-weight: 600;
+      box-shadow: 0 0 22px rgba(255, 182, 73, 0.42);
+    }
+
+    .btn-wish:hover {
+      background: linear-gradient(135deg, #ffe9b8, #ffb96b);
+      transform: translateY(-1px);
+    }
+
+    .ui-hidden .hud-badge,
+    .ui-hidden .dedication,
+    .ui-hidden .hud-bottom,
+    .ui-hidden .back-link {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 560px) {
+      .hud-badge { display: none; }
+      .hud-top { justify-content: flex-end; }
+      .hud-hint { display: none; }
+      .btn { padding: 8px 11px; font-size: 10.5px; }
+      .dedication { top: calc(max(14px, env(safe-area-inset-top)) + 44px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <div class="hud-top">
+    <div class="hud-badge">
+      <span class="dot"></span>
+      <span>noche de linternas 3d · "salo" &amp; "2027"</span>
+    </div>
+    <div class="hud-top-right">
+      <a class="pill-btn back-link" href="../../index.html" aria-label="Volver a Shalo">← Shalo</a>
+      <button class="pill-btn" id="btn-ui" type="button" title="Ocultar o mostrar controles (tecla H)">Ocultar UI</button>
+    </div>
+  </div>
+
+  <div class="dedication" aria-label="Dedicatoria de Año Nuevo para Salo">
+    <span class="title">Feliz Año Nuevo · Para <b>Salo</b></span>
+    <span class="sub">Que cada linterna que sube lleve un deseo bonito para nosotros ✨</span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    ✨ Un deseo para Salo se eleva hacia las estrellas
+  </div>
+
+  <div class="hud-bottom">
+    <div class="hud-hint">Desliza para rotar · Pellizca o usa la rueda para hacer zoom · Toca para lanzar un deseo</div>
+    <div class="hud-controls">
+      <button class="btn btn-wish" id="btn-wish" type="button">✨ Lanzar deseo</button>
+      <button class="btn" id="btn-replay" type="button">↺ Repetir</button>
+      <button class="btn active" id="btn-spin" type="button">⟳ Rotar</button>
+      <button class="btn" id="btn-macro" type="button">🔍 Ver palabras</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("scene-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const WORDS_MAIN = ["salo", "love", "salo", "te amo", "salo", "2027"];
+      const SPIRAL_TEXT = "  FELIZ AÑO NUEVO · SALO · TE AMO · 2027 ·  ";
+      const WATER_WORDS = ["salo", "·", "~", "love", "·", "~", "✦", "·"];
+
+      let W = 0;
+      let H = 0;
+      let DPR = 1;
+
+      const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 640;
+
+      // Camera state (3D spherical orbit)
+      const cam = {
+        yaw: 0.25,
+        pitch: 0.24,
+        dist: 24,
+        targetYaw: 0.25,
+        targetPitch: 0.24,
+        targetDist: 24,
+        targetY: 2.8,
+        autoSpin: true,
+        macro: false
+      };
+
+      // Intro reveal progress
+      let introT = 0;
+
+      // Scene particles
+      let stars = [];
+      let lanterns = [];
+      let wishLanterns = [];
+      let castlePoints = [];
+      let boatPoints = [];
+      let waterPoints = [];
+      let spiralPoints = [];
+
+      function rand(a, b) {
+        return a + Math.random() * (b - a);
+      }
+
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+
+      // 3D -> 2D perspective projection
+      function project(x, y, z, cosY, sinY, cosP, sinP, fov) {
+        const yOff = y - cam.targetY;
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = yOff * cosP - z1 * sinP;
+        const z2 = yOff * sinP + z1 * cosP + cam.dist;
+        if (z2 < 0.8) return null;
+        const scale = fov / z2;
+        return {
+          sx: W * 0.5 + x1 * scale,
+          sy: H * 0.54 - y2 * scale,
+          z: z2,
+          scale
+        };
+      }
+
+      // Build stars
+      function buildStars() {
+        stars = [];
+        const count = isMobile ? 160 : 260;
+        for (let i = 0; i < count; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.random() * Math.PI * 0.48;
+          const r = 46;
+          stars.push({
+            x: r * Math.sin(phi) * Math.cos(theta),
+            y: r * Math.cos(phi) + 2,
+            z: r * Math.sin(phi) * Math.sin(theta),
+            ch: Math.random() < 0.16 ? "✦" : (Math.random() < 0.5 ? "·" : "*"),
+            phase: Math.random() * Math.PI * 2,
+            speed: rand(0.8, 2.2),
+            hue: Math.random() < 0.35 ? "232,201,142" : (Math.random() < 0.65 ? "225,215,255" : "248,206,224")
+          });
+        }
+      }
+
+      // Build sky lantern (sculpted out of glowing letters spelling "salo")
+      function createLantern(x, y, z, isWish = false) {
+        const rows = isWish ? 4 : 3;
+        const word = isWish ? "SALO" : pick(WORDS_MAIN);
+        const chars = [];
+        const radius = isWish ? 0.58 : rand(0.32, 0.48);
+        const height = isWish ? 1.05 : rand(0.62, 0.9);
+        const ringCount = isWish ? 5 : 4;
+
+        for (let r = 0; r < rows; r++) {
+          const ry = ((r / (rows - 1)) - 0.5) * height;
+          const profile = 0.78 + 0.34 * Math.sin((r / (rows - 1)) * Math.PI);
+          for (let k = 0; k < ringCount; k++) {
+            const ang = (Math.PI * 2 * k) / ringCount + r * 0.35;
+            const ch = word[(r * ringCount + k) % word.length];
+            chars.push({
+              lx: Math.cos(ang) * radius * profile,
+              ly: ry,
+              lz: Math.sin(ang) * radius * profile,
+              ch,
+              isCore: r === 0
+            });
+          }
+        }
+
+        return {
+          x,
+          y,
+          z,
+          baseX: x,
+          baseZ: z,
+          speedY: isWish ? rand(1.15, 1.45) : rand(0.35, 0.72),
+          swayAmp: isWish ? 0.45 : rand(0.28, 0.7),
+          swayFreq: rand(0.35, 0.75),
+          phase: Math.random() * Math.PI * 2,
+          spin: rand(-0.35, 0.35),
+          rot: Math.random() * Math.PI * 2,
+          scale: isWish ? 1.35 : rand(0.82, 1.18),
+          isWish,
+          word,
+          chars
+        };
+      }
+
+      function buildLanterns() {
+        lanterns = [];
+        const count = isMobile ? 42 : 70;
+        for (let i = 0; i < count; i++) {
+          const spread = rand(3.5, 22);
+          const ang = Math.random() * Math.PI * 2;
+          const x = Math.cos(ang) * spread;
+          const z = Math.sin(ang) * spread;
+          const y = rand(-0.5, 18);
+          lanterns.push(createLantern(x, y, z, false));
+        }
+      }
+
+      // Build boat + couple silhouette + bow lantern made of letters
+      function buildBoat() {
+        boatPoints = [];
+        const len = 3.2;
+        const word = "salo·love·";
+
+        // Hull curves
+        for (let i = 0; i <= 26; i++) {
+          const u = (i / 26) * 2 - 1; // -1 to 1
+          const z = u * len;
+          const width = Math.max(0.08, (1 - u * u) * 1.15);
+          const ch = word[i % word.length];
+          boatPoints.push({ x: width, y: -0.6 + Math.abs(u) * 0.38, z, ch, col: "198,132,96" });
+          boatPoints.push({ x: -width, y: -0.6 + Math.abs(u) * 0.38, z, ch, col: "198,132,96" });
+          if (i % 2 === 0) {
+            boatPoints.push({ x: width * 0.72, y: -0.95 + Math.abs(u) * 0.25, z, ch: "~", col: "138,88,68" });
+            boatPoints.push({ x: -width * 0.72, y: -0.95 + Math.abs(u) * 0.25, z, ch: "~", col: "138,88,68" });
+          }
+        }
+
+        // Bow lantern ("SALO")
+        const bow = "SALO";
+        for (let i = 0; i < bow.length; i++) {
+          const ang = (Math.PI * 2 * i) / bow.length;
+          boatPoints.push({
+            x: Math.cos(ang) * 0.22,
+            y: 0.35 + (i % 2) * 0.14,
+            z: -len + 0.18 + Math.sin(ang) * 0.22,
+            ch: bow[i],
+            col: "255,222,140",
+            glow: true
+          });
+        }
+
+        // Silhouette of Salo & Jose seated together made of soft rose/gold characters
+        const fig = [
+          { x: -0.28, y: 0.05, z: 0.2, ch: "s", col: "240,192,218" },
+          { x: -0.28, y: 0.38, z: 0.2, ch: "a", col: "240,192,218" },
+          { x: -0.28, y: 0.72, z: 0.2, ch: "l", col: "248,214,228" },
+          { x: -0.28, y: 1.05, z: 0.2, ch: "o", col: "255,228,176" },
+          { x: 0.28, y: 0.05, z: 0.15, ch: "j", col: "198,178,242" },
+          { x: 0.28, y: 0.42, z: 0.15, ch: "o", col: "198,178,242" },
+          { x: 0.28, y: 0.78, z: 0.15, ch: "s", col: "218,200,252" },
+          { x: 0.28, y: 1.12, z: 0.15, ch: "e", col: "255,228,176" },
+          { x: 0, y: 1.38, z: 0.18, ch: "♡", col: "255,168,196", glow: true }
+        ];
+        boatPoints.push(...fig);
+      }
+
+      // Build fairytale castle silhouette on the horizon
+      function buildCastle() {
+        castlePoints = [];
+        const cx = -11;
+        const cz = -20;
+
+        function addTower(ox, oz, h, r) {
+          for (let y = 0; y <= h; y += 0.95) {
+            for (let k = 0; k < 4; k++) {
+              const ang = (Math.PI * 2 * k) / 4;
+              const isWindow = y > 1.2 && k === 0 && Math.random() < 0.42;
+              castlePoints.push({
+                x: cx + ox + Math.cos(ang) * r,
+                y: y - 1.2,
+                z: cz + oz + Math.sin(ang) * r,
+                ch: isWindow ? "✦" : (Math.random() < 0.5 ? "█" : "▓"),
+                col: isWindow ? "255,214,132" : "118,96,162",
+                glow: isWindow
+              });
+            }
+          }
+          // Spire
+          castlePoints.push({
+            x: cx + ox,
+            y: h - 0.1,
+            z: cz + oz,
+            ch: "▲",
+            col: "162,132,212"
+          });
+          castlePoints.push({
+            x: cx + ox,
+            y: h + 0.8,
+            z: cz + oz,
+            ch: "✦",
+            col: "255,220,148",
+            glow: true
+          });
+        }
+
+        addTower(0, 0, 8.8, 1.35);
+        addTower(-2.9, 1.1, 5.8, 0.95);
+        addTower(2.8, 0.9, 6.2, 0.95);
+        addTower(-1.6, -1.8, 6.8, 0.85);
+        addTower(1.8, -1.5, 5.2, 0.85);
+      }
+
+      // Build shimmering lake made of letters & "salo" reflections
+      function buildWater() {
+        waterPoints = [];
+        const rings = isMobile ? 9 : 13;
+        for (let r = 1; r <= rings; r++) {
+          const rad = 2.4 + r * 1.9;
+          const count = Math.floor(rad * (isMobile ? 1.7 : 2.3));
+          for (let i = 0; i < count; i++) {
+            const ang = (Math.PI * 2 * i) / count + r * 0.17;
+            waterPoints.push({
+              x: Math.cos(ang) * rad,
+              z: Math.sin(ang) * rad,
+              ch: pick(WATER_WORDS),
+              phase: Math.random() * Math.PI * 2,
+              isWord: Math.random() < 0.25
+            });
+          }
+        }
+      }
+
+      // Build ascending spiral text ribbon: "FELIZ AÑO NUEVO · SALO · TE AMO · 2027"
+      function buildSpiral() {
+        spiralPoints = [];
+        const total = isMobile ? 95 : 135;
+        for (let i = 0; i < total; i++) {
+          const t = i / total;
+          spiralPoints.push({
+            t,
+            ch: SPIRAL_TEXT[i % SPIRAL_TEXT.length],
+            turns: 2.8
+          });
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
+      }
+
+      function launchWish() {
+        const w = createLantern(rand(-0.5, 0.5), 1.4, -2.5 + rand(-0.3, 0.3), true);
+        wishLanterns.push(w);
+        if (wishLanterns.length > 18) wishLanterns.shift();
+        showToast("✨ Un deseo para Salo se eleva hacia las estrellas");
+      }
+
+      // Controls
+      document.getElementById("btn-wish").addEventListener("click", launchWish);
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        introT = 0;
+        cam.targetYaw = 0.25;
+        cam.targetPitch = 0.24;
+        cam.targetDist = 24;
+        cam.macro = false;
+        document.getElementById("btn-macro").classList.remove("active");
+      });
+
+      const btnSpin = document.getElementById("btn-spin");
+      btnSpin.addEventListener("click", () => {
+        cam.autoSpin = !cam.autoSpin;
+        btnSpin.classList.toggle("active", cam.autoSpin);
+      });
+
+      const btnMacro = document.getElementById("btn-macro");
+      btnMacro.addEventListener("click", () => {
+        cam.macro = !cam.macro;
+        btnMacro.classList.toggle("active", cam.macro);
+        cam.targetDist = cam.macro ? 10.2 : 24;
+        cam.targetPitch = cam.macro ? 0.1 : 0.24;
+      });
+
+      const btnUi = document.getElementById("btn-ui");
+      function toggleUI() {
+        const hidden = document.body.classList.toggle("ui-hidden");
+        btnUi.textContent = hidden ? "Mostrar UI" : "Ocultar UI";
+      }
+      btnUi.addEventListener("click", toggleUI);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "h" || e.key === "H") toggleUI();
+      });
+
+      // Touch & mouse orbit + pinch zoom
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+      let dragMoved = false;
+      let pinchStartDist = 0;
+      let pinchStartZoom = 24;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        dragging = true;
+        dragMoved = false;
+        lastX = e.clientX;
+        lastY = e.clientY;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        if (Math.hypot(dx, dy) > 4) dragMoved = true;
+        cam.targetYaw -= dx * 0.0065;
+        cam.targetPitch = Math.max(-0.08, Math.min(0.88, cam.targetPitch + dy * 0.005));
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }, { passive: true });
+
+      window.addEventListener("pointerup", () => {
+        if (dragging && !dragMoved) {
+          launchWish();
+        }
+        dragging = false;
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        cam.targetDist = Math.max(7.5, Math.min(38, cam.targetDist + e.deltaY * 0.015));
+      }, { passive: false });
+
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          dragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchStartDist = Math.hypot(dx, dy);
+          pinchStartZoom = cam.targetDist;
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          cam.targetDist = Math.max(7.5, Math.min(38, pinchStartZoom * (pinchStartDist / dist)));
+        }
+      }, { passive: true });
+
+      // Initialize
+      resize();
+      buildStars();
+      buildLanterns();
+      buildBoat();
+      buildCastle();
+      buildWater();
+      buildSpiral();
+      window.addEventListener("resize", resize);
+
+      let lastTime = performance.now();
+      let elapsed = 0;
+
+      function render(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        elapsed += dt;
+        introT = Math.min(1, introT + dt * 0.45);
+        const easeIntro = 1 - Math.pow(1 - introT, 3);
+
+        if (cam.autoSpin && !dragging) {
+          cam.targetYaw += dt * 0.085;
+        }
+
+        // Smooth camera damping
+        cam.yaw += (cam.targetYaw - cam.yaw) * 0.08;
+        cam.pitch += (cam.targetPitch - cam.pitch) * 0.08;
+        cam.dist += (cam.targetDist - cam.dist) * 0.08;
+
+        const cosY = Math.cos(cam.yaw);
+        const sinY = Math.sin(cam.yaw);
+        const cosP = Math.cos(cam.pitch);
+        const sinP = Math.sin(cam.pitch);
+        const fov = Math.min(W, H) * 0.92;
+
+        // Pure black midnight background + delicate horizon nebula glow
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, W, H);
+
+        const glow = ctx.createRadialGradient(W * 0.5, H * 0.62, 10, W * 0.5, H * 0.62, Math.max(W, H) * 0.55);
+        glow.addColorStop(0, "rgba(110, 52, 130, 0.22)");
+        glow.addColorStop(0.45, "rgba(42, 18, 62, 0.14)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        // Collect all drawable text items for depth sorting
+        const drawList = [];
+
+        // 1. Stars
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const p = project(s.x, s.y, s.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          const alpha = (0.28 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase + elapsed * s.speed))) * easeIntro;
+          drawList.push({
+            z: p.z + 50,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(7, 13 * (fov / 720) * (18 / p.z)),
+            ch: s.ch,
+            color: `rgba(${s.hue},${alpha.toFixed(3)})`,
+            bold: false
+          });
+        }
+
+        // 2. Water reflection ("salo", "~", "·")
+        for (let i = 0; i < waterPoints.length; i++) {
+          const wp = waterPoints[i];
+          const wy = -1.25 + Math.sin(wp.phase + elapsed * 1.15) * 0.08;
+          const p = project(wp.x, wy, wp.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          const shimmer = 0.22 + 0.34 * (0.5 + 0.5 * Math.sin(wp.phase + elapsed * 1.5));
+          const col = wp.isWord ? "255,204,122" : "158,118,196";
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(7, Math.min(18, 0.42 * p.scale)),
+            ch: wp.ch,
+            color: `rgba(${col},${(shimmer * easeIntro).toFixed(3)})`,
+            bold: false
+          });
+        }
+
+        // 3. Fairytale castle silhouette
+        for (let i = 0; i < castlePoints.length; i++) {
+          const cp = castlePoints[i];
+          const p = project(cp.x, cp.y, cp.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(7, Math.min(20, 0.55 * p.scale)),
+            ch: cp.ch,
+            color: `rgba(${cp.col},${((cp.glow ? 0.92 : 0.58) * easeIntro).toFixed(3)})`,
+            bold: !!cp.glow,
+            glow: !!cp.glow
+          });
+        }
+
+        // 4. Boat + Salo & Jose + bow lantern
+        const boatBob = Math.sin(elapsed * 0.9) * 0.08;
+        for (let i = 0; i < boatPoints.length; i++) {
+          const bp = boatPoints[i];
+          const p = project(bp.x, bp.y + boatBob, bp.z, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(8, Math.min(24, 0.52 * p.scale)),
+            ch: bp.ch,
+            color: `rgba(${bp.col},${((bp.glow ? 0.98 : 0.86) * easeIntro).toFixed(3)})`,
+            bold: !!bp.glow,
+            glow: !!bp.glow
+          });
+        }
+
+        // 5. Spiraling ribbon: "FELIZ AÑO NUEVO · SALO · TE AMO · 2027"
+        for (let i = 0; i < spiralPoints.length; i++) {
+          const sp = spiralPoints[i];
+          const progress = (sp.t + elapsed * 0.045) % 1;
+          const ang = progress * Math.PI * 2 * sp.turns + elapsed * 0.14;
+          const rad = 5.4 + Math.sin(progress * Math.PI) * 3.8;
+          const sy = -0.3 + progress * 12.8;
+          const sx = Math.cos(ang) * rad;
+          const sz = Math.sin(ang) * rad;
+          const p = project(sx, sy, sz, cosY, sinY, cosP, sinP, fov);
+          if (!p) continue;
+          const fade = Math.sin(progress * Math.PI) * easeIntro;
+          const isHighlight = sp.ch === "S" || sp.ch === "A" || sp.ch === "L" || sp.ch === "O" || sp.ch === "2" || sp.ch === "0" || sp.ch === "7";
+          drawList.push({
+            z: p.z,
+            sx: p.sx,
+            sy: p.sy,
+            size: Math.max(9, Math.min(26, 0.62 * p.scale)),
+            ch: sp.ch,
+            color: isHighlight
+              ? `rgba(255,232,162,${(0.95 * fade).toFixed(3)})`
+              : `rgba(243,198,216,${(0.72 * fade).toFixed(3)})`,
+            bold: isHighlight,
+            glow: isHighlight
+          });
+        }
+
+        // 6. Floating Sky Lanterns + Wish Lanterns
+        const updateAndQueue = (list, isWishList) => {
+          for (let i = list.length - 1; i >= 0; i--) {
+            const l = list[i];
+            l.y += l.speedY * dt;
+            l.rot += l.spin * dt;
+            l.x = l.baseX + Math.sin(elapsed * l.swayFreq + l.phase) * l.swayAmp;
+
+            if (!isWishList && l.y > 19) {
+              l.y = -0.8;
+            } else if (isWishList && l.y > 24) {
+              list.splice(i, 1);
+              continue;
+            }
+
+            const cr = Math.cos(l.rot);
+            const sr = Math.sin(l.rot);
+            const alphaBase = isWishList ? 1 : (Math.sin(Math.min(1, (l.y + 1) / 20) * Math.PI) * 0.92 + 0.08);
+            const finalAlpha = Math.min(1, alphaBase) * easeIntro;
+
+            // Subtle warm halo behind lantern center
+            const cp = project(l.x, l.y, l.z, cosY, sinY, cosP, sinP, fov);
+            if (cp && cp.sx > -80 && cp.sx < W + 80 && cp.sy > -80 && cp.sy < H + 80) {
+              const haloR = Math.max(12, Math.min(84, (isWishList ? 2.1 : 1.45) * cp.scale));
+              const hg = ctx.createRadialGradient(cp.sx, cp.sy, 0, cp.sx, cp.sy, haloR);
+              hg.addColorStop(0, isWishList ? `rgba(255,226,142,${(0.32 * finalAlpha).toFixed(3)})` : `rgba(255,180,72,${(0.2 * finalAlpha).toFixed(3)})`);
+              hg.addColorStop(1, "rgba(0,0,0,0)");
+              ctx.fillStyle = hg;
+              ctx.beginPath();
+              ctx.arc(cp.sx, cp.sy, haloR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            for (let k = 0; k < l.chars.length; k++) {
+              const c = l.chars[k];
+              const rx = (c.lx * cr - c.lz * sr) * l.scale;
+              const rz = (c.lx * sr + c.lz * cr) * l.scale;
+              const ry = c.ly * l.scale;
+              const p = project(l.x + rx, l.y + ry, l.z + rz, cosY, sinY, cosP, sinP, fov);
+              if (!p) continue;
+              const col = isWishList
+                ? (c.isCore ? "255,250,224" : "255,212,118")
+                : (c.isCore ? "255,244,196" : "255,178,76");
+              drawList.push({
+                z: p.z,
+                sx: p.sx,
+                sy: p.sy,
+                size: Math.max(8, Math.min(26, (isWishList ? 0.56 : 0.44) * p.scale)),
+                ch: c.ch,
+                color: `rgba(${col},${finalAlpha.toFixed(3)})`,
+                bold: isWishList || c.isCore,
+                glow: isWishList
+              });
+            }
+          }
+        };
+
+        updateAndQueue(lanterns, false);
+        updateAndQueue(wishLanterns, true);
+
+        // Depth sort far -> near
+        drawList.sort((a, b) => b.z - a.z);
+
+        for (let i = 0; i < drawList.length; i++) {
+          const d = drawList[i];
+          if (d.sx < -40 || d.sx > W + 40 || d.sy < -40 || d.sy > H + 40) continue;
+          ctx.font = `${d.bold ? "700" : "500"} ${d.size.toFixed(1)}px Consolas, "SF Mono", "Courier New", monospace`;
+          ctx.fillStyle = d.color;
+          if (d.glow) {
+            ctx.shadowColor = "rgba(255, 198, 98, 0.72)";
+            ctx.shadowBlur = 10;
+          } else {
+            ctx.shadowBlur = 0;
+          }
+          ctx.fillText(d.ch, d.sx, d.sy);
+        }
+        ctx.shadowBlur = 0;
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

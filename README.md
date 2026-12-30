@@ -17,6 +17,7 @@ Los dos proyectos 3D terminados viven en su propia carpeta dentro de [`proyectos
 
 | Proyecto | Vista previa | Descripción | Código y APK |
 | :--- | :---: | :--- | :--- |
+| **Noche de Linternas 3D** | <img src="assets/preview-linternas-3d.jpg" alt="Noche de Linternas 3D" width="260" /> | Especial del 31 de diciembre: linternas flotantes hechas con la palabra *"salo"*, espiral *"2027"*, bote, lago, castillo y botón para lanzar deseos. | [Ver web](proyectos-3d/linternas-salo/index.html) · [Carpeta](proyectos-3d/linternas-salo/) |
 | **Navidad 3D** | <img src="assets/preview-navidad-3d.jpg" alt="Navidad 3D" width="260" /> | Árbol de Navidad 3D hecho de letras con luces, estrella, espiral *"Feliz Navidad"*, muñeco de nieve, regalos, nieve y música. | [Ver web](proyectos-3d/navidad-salo/index.html) · [Carpeta](proyectos-3d/navidad-salo/) · [APK Android](https://github.com/joxxemola/APK_Navidad-Salo) |
 | **Ramo 3D** | <img src="assets/preview-ramo-3d.jpg" alt="Ramo 3D" width="260" /> | Ramo de flores 3D formado con las palabras *"salo"* y *"love"*, controles de cámara, zoom automático y vista cercana. | [Ver web](proyectos-3d/ramo-salo/index.html) · [Carpeta](proyectos-3d/ramo-salo/) · [APK Android](https://github.com/joxxemola/APK_Ramo-de-Salo) |
 
@@ -36,7 +37,8 @@ shalo/
 ├── calendario-adviento/      # Calendario de Adviento (31 días, desbloqueo diario y fotos)
 ├── cartas/                   # Cartas, mensajes especiales y poemas
 ├── flores/                   # Animaciones de flores amarillas, tulipán 3D y script Python
-├── proyectos-3d/             # Proyectos 3D terminados (Navidad y Ramo)
+├── proyectos-3d/             # Proyectos 3D terminados (Linternas, Navidad y Ramo)
+│   ├── linternas-salo/       # Noche de Linternas 3D para el 31 (index.html + README)
 │   ├── navidad-salo/         # Tarjeta navideña 3D (index.html + README)
 │   └── ramo-salo/            # Ramo de flores 3D (index.html + README)
 ├── index.html                # Página principal (galería web para Salomé)
